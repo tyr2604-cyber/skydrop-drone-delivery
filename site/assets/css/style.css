@@ -431,6 +431,11 @@ main, footer { transition: opacity .18s; }
 /* =====================================================================
    RESPONSIVE
    ===================================================================== */
+@media (min-width: 861px) and (max-height: 860px) {
+  .hero-copy { top: 84px; }
+  .hero-title { font-size: clamp(44px, 6.4vw, 100px); }
+  .drone-rig { top: 86%; width: clamp(220px, 26vw, 380px); }
+}
 @media (max-width: 1100px) {
   .nav ul { display: none; }
   .nav ul.open { display: flex; flex-direction: column; position: fixed; top: 64px; left: 12px; right: 12px; padding: 12px; border-radius: 20px; background: rgba(12, 15, 22, .95); color: #fff; box-shadow: 0 20px 40px -10px rgba(0, 0, 0, .5); }
