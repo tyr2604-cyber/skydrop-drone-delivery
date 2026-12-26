@@ -18,7 +18,7 @@
 
 <a href="https://tyr2604-cyber.github.io/skydrop-drone-delivery/?lang=de#film"><img src="site/assets/video/poster.jpg" alt="SkyDrop-Erklärfilm: zum Ansehen klicken" width="860"></a>
 
-<sub>▶ Bild anklicken für den 3-Minuten-Film (englische Sprecherstimme und Untertitel), moderiert von Roboter Astra.</sub>
+<sub>▶ Bild anklicken für den 3-Minuten-Film (englische Sprecherstimme und Untertitel), moderiert von Roboter Jarvis.</sub>
 
 </div>
 
@@ -193,8 +193,9 @@ skydrop-drone-delivery/
 │   ├── index.html            # einseitige Fallstudie, standardmäßig auf Englisch
 │   └── assets/
 │       ├── css/style.css     # Designsystem: Tokens, Sektionen, responsiv, reduzierte Bewegung
-│       ├── js/main.js        # Scroll-Szenen, Sprachumschalter, Schaltplan, Galerie, Lightbox
-│       ├── js/i18n.js        # deutsches Wörterbuch (Englisch steht im HTML)
+│       ├── js/main.js        # ES-Modul-Einstieg: verbindet die Funktionen
+│       ├── js/modules/       # i18n, Film-Player, Szenen, Navigation, Galerie, Tabs … (je eine Aufgabe)
+│       ├── js/locales/de.js  # deutsches Wörterbuch (Englisch steht im HTML)
 │       ├── vendor/           # GSAP + ScrollTrigger + Lenis (selbst gehostet)
 │       ├── fonts/            # selbst gehostete Inter (OFL), keine Drittanbieter-Anfragen
 │       ├── img/v2/           # Freisteller von Drohne & Set, Wolkenebenen, WebP-Fotos
@@ -203,13 +204,17 @@ skydrop-drone-delivery/
 │   ├── script.json           # Sprechertext, Szene für Szene
 │   ├── tts.py                # Kokoro-TTS → Audio pro Satz + exakte Timings
 │   ├── timing.json           # erzeugte Timings (Single Source of Truth)
-│   ├── render.py             # cairo-Renderer: Astra-Avatar + animierte Szenen → ffmpeg
+│   ├── render.py             # cairo-Renderer: Jarvis-Avatar + animierte Szenen → ffmpeg
 │   └── assets/               # im Film verwendete Fotos
+├── scripts/                  # check-i18n, check-links, Entwicklungsserver ohne Abhängigkeiten
+├── tests/                    # Playwright-End-to-End-Tests (Desktop + Mobil)
 ├── docs/
+│   ├── architecture.md       # Module, Performance, Qualitätsprüfungen
 │   ├── audit-v2.md           # Prüfung von v1 und alles, was in v2 behoben wurde
 │   ├── video-storyboard.md   # millisekundengenaue Shotlist
 │   └── video-production.md   # wie der Film produziert wird
-├── .github/workflows/        # CI (HTML, JS, i18n, Links) + Pages-Deployment
+├── .github/                  # CI (Lint, Format, HTML, i18n, Links, E2E), Pages-Deployment, Dependabot
+├── package.json              # npm-Skripte: start, lint, test, test:e2e
 ├── CHANGELOG.md
 └── LICENSE
 ```
@@ -223,7 +228,7 @@ Die Website ist wie eine Produkt-Launch-Seite aufgebaut: ein **Himmel-Hero**, in
 Der 3-minütige Erklärfilm ist **vollständig aus Code erzeugt**: reproduzierbar und versioniert wie Software.
 
 1. **Skript → Stimme:** `tools/video/script.json` wird Satz für Satz mit dem Open-Source-TTS-Modell [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) vertont. Das liefert **exakte Untertitel-Timings**.
-2. **Avatar → Animation:** `render.py` zeichnet **Astra**, den Roboter-Moderator, als cairo-Vektorgrafik. Der Mund folgt der RMS-Hüllkurve des Audios, dazu kommen Blinzeln, Kopfbewegung und Gesten. Die Visuals jeder Szene sind auf die Satz-Zeitstempel synchronisiert.
+2. **Avatar → Animation:** `render.py` zeichnet **Jarvis**, den Roboter-Moderator, als cairo-Vektorgrafik. Der Mund folgt der RMS-Hüllkurve des Audios, dazu kommen Blinzeln, Kopfbewegung und Gesten. Die Visuals jeder Szene sind auf die Satz-Zeitstempel synchronisiert.
 3. **Encoding:** Die Frames gehen direkt an ffmpeg (H.264, 1080p30). Die Szenen werden verlustfrei verkettet, mit Sprecherstimme und einem weichen synthetischen Klangteppich gemischt und auf −16 LUFS normalisiert.
 
 Details: [`docs/video-production.md`](docs/video-production.md) · Shotlist: [`docs/video-storyboard.md`](docs/video-storyboard.md)
@@ -232,9 +237,19 @@ Details: [`docs/video-production.md`](docs/video-production.md) · Shotlist: [`d
 
 ```bash
 git clone https://github.com/tyr2604-cyber/skydrop-drone-delivery.git
-cd skydrop-drone-delivery/site
-python3 -m http.server 8000   # → http://localhost:8000/?lang=de
+cd skydrop-drone-delivery
+npm start                      # → http://localhost:8080/?lang=de
 ```
+
+Zum Ansehen ist keine Installation nötig. Für die Qualitätsprüfungen:
+
+```bash
+npm ci
+npm test                       # ESLint · Prettier · html-validate · i18n · Links
+npx playwright install chromium && npm run test:e2e   # Browser-Tests Desktop + Mobil
+```
+
+Architektur, Performance-Maßnahmen und alle Prüfungen: [`docs/architecture.md`](docs/architecture.md).
 
 ## Lizenz
 

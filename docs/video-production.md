@@ -7,7 +7,7 @@ flowchart LR
   A[script.json<br/>narration per scene] --> B[tts.py<br/>Kokoro TTS, one sentence at a time]
   B --> C[build/audio/*.wav]
   B --> D[timing.json<br/>scene + sentence timestamps]
-  D --> E[render.py<br/>cairo: Astra + scene visuals + subtitles]
+  D --> E[render.py<br/>cairo: Jarvis + scene visuals + subtitles]
   C --> E
   E --> F[build/scenes/*.mp4<br/>one H.264 file per scene]
   F --> G[ffmpeg concat -c copy]
@@ -41,4 +41,4 @@ Then concatenate the scenes (`ffmpeg -f concat -i list.txt -c copy`), mux the mi
 | One encoded file per scene | A scene can be re-rendered alone; final assembly is a lossless concat |
 | Burned-in subtitles + `.srt`/`.vtt` | Readable everywhere (social, muted autoplay), and still available as text |
 
-The **Astra** avatar (silver robot, orange visor, navy pinstripe suit) is drawn procedurally in `draw_astra()`. It is based on the Astra character from my earlier animated video.
+The **Jarvis** avatar (silver robot, orange visor, navy pinstripe suit) is drawn procedurally in `draw_jarvis()`. It does not say its name in the film: it simply opens with "Hi!".

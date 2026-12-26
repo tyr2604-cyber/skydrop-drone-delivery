@@ -1,55 +1,110 @@
 [
- {"id":"intro","visual":"intro","lines":[
-  "Hi, I'm Astra.",
-  "Today I want to tell you a true story.",
-  "How a teenager with a hobby drone, an old push-button phone, and a spool of his grandmother's thread tripled the delivery business of a tiny local restaurant."]},
- {"id":"problem","visual":"problem","lines":[
-  "It all started with a summer job.",
-  "A small shop and restaurant hired him to deliver orders.",
-  "The problem? Hardly anyone ordered delivery.",
-  "A few sushi sets, a few burgers. Small, light orders, and long, quiet hours."]},
- {"id":"idea","visual":"idea","lines":[
-  "He was already obsessed with drones, and he owned a DJI Phantom.",
-  "Then it clicked.",
-  "The orders are light. The drone can lift light things.",
-  "What if the food simply flew to the customer?"]},
- {"id":"dropkit","visual":"dropkit","lines":[
-  "Step one: a payload release system, ordered from an online store.",
-  "It mounts under the Phantom and opens a small hook when you press a button on the remote."]},
- {"id":"battery","visual":"battery","lines":[
-  "Carrying food means extra weight, so the power system needed an upgrade.",
-  "He bought a high-current, high-capacity battery and re-soldered the original BMS board onto it.",
-  "That way the drone still recognised its familiar smart battery, and the flight controller never complained about a missing battery management system."]},
- {"id":"challenge","visual":"challenge","lines":[
-  "But dropping a burger from the sky is not a delivery. It's an attack.",
-  "The food had to be lowered gently, on a line.",
-  "He needed a winch, and a way to trigger it remotely. With no spare channel on the remote, and no microcontroller experience."]},
- {"id":"hack","visual":"hack","lines":[
-  "So he went around the problem.",
-  "He took an old push-button phone, removed the screen and the speaker, and desoldered the tiny vibration motor.",
-  "In its place, he soldered a relay, and blocked every incoming number except his own.",
-  "Now, when he called that phone, the voltage that used to buzz the vibration motor switched the relay.",
-  "And the relay powered a stronger motor that unwound the line.",
-  "A simple phone call became a remote trigger that worked wherever there was mobile coverage."]},
- {"id":"flow","visual":"flow","lines":[
-  "A delivery looked like this.",
-  "Pack the order in a box, and wrap it tightly with the thin threads his grandmother gave him.",
-  "Fly to the customer, and hover.",
-  "Call the phone, and the box descends on its line.",
-  "Once it touches down, press the button on the remote. The release opens, and the drone flies home."]},
- {"id":"results","visual":"results","lines":[
-  "Customers loved it. People ordered just to watch the drone arrive.",
-  "At the end of the season, the owner counted the register.",
-  "Revenue was two point seven times higher than the year before.",
-  "And the number of delivery orders grew about three point two times."]},
- {"id":"lessons","visual":"lessons","lines":[
-  "So what does this project really show?",
-  "Systems thinking: power, mechanics, electronics and customer experience, solved together.",
-  "Creative engineering under constraints: using what you have, instead of waiting for perfect tools.",
-  "And measurable business impact.",
-  "Today, he would build it with a microcontroller, GPS waypoints, and the proper drone permits. But the core idea stays the same."]},
- {"id":"outro","visual":"outro","lines":[
-  "That's the story of SkyDrop.",
-  "Explore the full build log, the diagrams and the photos on GitHub, in English and in German.",
-  "Thanks for watching!"]}
+ {
+  "id": "intro",
+  "visual": "intro",
+  "lines": [
+   "Hi!",
+   "Today I want to tell you a true story.",
+   "How a teenager with a hobby drone, an old push-button phone, and a spool of his grandmother's thread tripled the delivery business of a tiny local restaurant."
+  ]
+ },
+ {
+  "id": "problem",
+  "visual": "problem",
+  "lines": [
+   "It all started with a summer job.",
+   "A small shop and restaurant hired him to deliver orders.",
+   "The problem? Hardly anyone ordered delivery.",
+   "A few sushi sets, a few burgers. Small, light orders, and long, quiet hours."
+  ]
+ },
+ {
+  "id": "idea",
+  "visual": "idea",
+  "lines": [
+   "He was already obsessed with drones, and he owned a DJI Phantom.",
+   "Then it clicked.",
+   "The orders are light. The drone can lift light things.",
+   "What if the food simply flew to the customer?"
+  ]
+ },
+ {
+  "id": "dropkit",
+  "visual": "dropkit",
+  "lines": [
+   "Step one: a payload release system, ordered from an online store.",
+   "It mounts under the Phantom and opens a small hook when you press a button on the remote."
+  ]
+ },
+ {
+  "id": "battery",
+  "visual": "battery",
+  "lines": [
+   "Carrying food means extra weight, so the power system needed an upgrade.",
+   "He bought a high-current, high-capacity battery and re-soldered the original BMS board onto it.",
+   "That way the drone still recognised its familiar smart battery, and the flight controller never complained about a missing battery management system."
+  ]
+ },
+ {
+  "id": "challenge",
+  "visual": "challenge",
+  "lines": [
+   "But dropping a burger from the sky is not a delivery. It's an attack.",
+   "The food had to be lowered gently, on a line.",
+   "He needed a winch, and a way to trigger it remotely. With no spare channel on the remote, and no microcontroller experience."
+  ]
+ },
+ {
+  "id": "hack",
+  "visual": "hack",
+  "lines": [
+   "So he went around the problem.",
+   "He took an old push-button phone, removed the screen and the speaker, and desoldered the tiny vibration motor.",
+   "In its place, he soldered a relay, and blocked every incoming number except his own.",
+   "Now, when he called that phone, the voltage that used to buzz the vibration motor switched the relay.",
+   "And the relay powered a stronger motor that unwound the line.",
+   "A simple phone call became a remote trigger that worked wherever there was mobile coverage."
+  ]
+ },
+ {
+  "id": "flow",
+  "visual": "flow",
+  "lines": [
+   "A delivery looked like this.",
+   "Pack the order in a box, and wrap it tightly with the thin threads his grandmother gave him.",
+   "Fly to the customer, and hover.",
+   "Call the phone, and the box descends on its line.",
+   "Once it touches down, press the button on the remote. The release opens, and the drone flies home."
+  ]
+ },
+ {
+  "id": "results",
+  "visual": "results",
+  "lines": [
+   "Customers loved it. People ordered just to watch the drone arrive.",
+   "At the end of the season, the owner counted the register.",
+   "Revenue was two point seven times higher than the year before.",
+   "And the number of delivery orders grew about three point two times."
+  ]
+ },
+ {
+  "id": "lessons",
+  "visual": "lessons",
+  "lines": [
+   "So what does this project really show?",
+   "Systems thinking: power, mechanics, electronics and customer experience, solved together.",
+   "Creative engineering under constraints: using what you have, instead of waiting for perfect tools.",
+   "And measurable business impact.",
+   "Today, he would build it with a microcontroller, GPS waypoints, and the proper drone permits. But the core idea stays the same."
+  ]
+ },
+ {
+  "id": "outro",
+  "visual": "outro",
+  "lines": [
+   "That's the story of SkyDrop.",
+   "Explore the full build log, the diagrams and the photos on GitHub, in English and in German.",
+   "Thanks for watching!"
+  ]
+ }
 ]

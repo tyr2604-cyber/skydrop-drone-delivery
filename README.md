@@ -18,7 +18,7 @@
 
 <a href="https://tyr2604-cyber.github.io/skydrop-drone-delivery/#film"><img src="site/assets/video/poster.jpg" alt="SkyDrop explainer film: click to watch" width="860"></a>
 
-<sub>▶ Click the image to watch the 3-minute film (English voice-over and subtitles), hosted by Astra the robot.</sub>
+<sub>▶ Click the image to watch the 3-minute film (English voice-over and subtitles), hosted by Jarvis the robot.</sub>
 
 </div>
 
@@ -193,8 +193,9 @@ skydrop-drone-delivery/
 │   ├── index.html            # single-page case study, English by default
 │   └── assets/
 │       ├── css/style.css     # design system: tokens, sections, responsive, reduced-motion
-│       ├── js/main.js        # scroll scenes, language switch, schematic, gallery, lightbox
-│       ├── js/i18n.js        # German dictionary (English lives in the HTML)
+│       ├── js/main.js        # ES-module entry: wires the features together
+│       ├── js/modules/       # i18n, film player, scenes, nav, gallery, tabs … (one job each)
+│       ├── js/locales/de.js  # German dictionary (English lives in the HTML)
 │       ├── vendor/           # GSAP + ScrollTrigger + Lenis (self-hosted)
 │       ├── fonts/            # self-hosted Inter (OFL), no third-party requests
 │       ├── img/v2/           # drone & kit cutouts, cloud layers, WebP photos
@@ -203,13 +204,17 @@ skydrop-drone-delivery/
 │   ├── script.json           # narration, scene by scene
 │   ├── tts.py                # Kokoro TTS → per-sentence audio + exact timings
 │   ├── timing.json           # generated timings (single source of truth)
-│   ├── render.py             # cairo renderer: Astra avatar + animated scenes → ffmpeg
+│   ├── render.py             # cairo renderer: Jarvis avatar + animated scenes → ffmpeg
 │   └── assets/               # photos used in the film
+├── scripts/                  # check-i18n, check-links, zero-dependency dev server
+├── tests/                    # Playwright end-to-end tests (desktop + mobile)
 ├── docs/
+│   ├── architecture.md       # modules, performance, quality gates
 │   ├── audit-v2.md           # review of v1 and everything fixed in v2
 │   ├── video-storyboard.md   # millisecond-accurate shot list
 │   └── video-production.md   # how the film is produced
-├── .github/workflows/        # CI (HTML, JS, i18n, links) + Pages deployment
+├── .github/                  # CI (lint, format, HTML, i18n, links, e2e), Pages deploy, Dependabot
+├── package.json              # npm scripts: start, lint, test, test:e2e
 ├── CHANGELOG.md
 └── LICENSE
 ```
@@ -223,7 +228,7 @@ The site is built like a product launch page: a **sky hero** where the drone ris
 The 3-minute explainer is **fully generated from code**, so it is reproducible and versioned like software:
 
 1. **Script → voice:** `tools/video/script.json` is narrated with the open-source [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) TTS model, one sentence at a time, which gives **exact subtitle timings**.
-2. **Avatar → animation:** `render.py` draws **Astra**, the robot host, with cairo vector graphics. The mouth is driven by the audio's RMS envelope, plus blinking, head motion and gestures. Each scene's visual is synced to the sentence timestamps.
+2. **Avatar → animation:** `render.py` draws **Jarvis**, the robot host, with cairo vector graphics. The mouth is driven by the audio's RMS envelope, plus blinking, head motion and gestures. Each scene's visual is synced to the sentence timestamps.
 3. **Encode:** frames are piped straight into ffmpeg (H.264, 1080p30), scenes are concatenated losslessly, then mixed with the narration and a soft synthesized pad, and loudness-normalised to −16 LUFS.
 
 Details: [`docs/video-production.md`](docs/video-production.md) · shot list: [`docs/video-storyboard.md`](docs/video-storyboard.md)
@@ -232,9 +237,19 @@ Details: [`docs/video-production.md`](docs/video-production.md) · shot list: [`
 
 ```bash
 git clone https://github.com/tyr2604-cyber/skydrop-drone-delivery.git
-cd skydrop-drone-delivery/site
-python3 -m http.server 8000   # → http://localhost:8000  (add ?lang=de for German)
+cd skydrop-drone-delivery
+npm start                      # → http://localhost:8080  (add ?lang=de for German)
 ```
+
+No install is needed to view it. To run the quality gates:
+
+```bash
+npm ci
+npm test                       # ESLint · Prettier · html-validate · i18n · links
+npx playwright install chromium && npm run test:e2e   # desktop + mobile browser tests
+```
+
+The architecture, the performance measures and every quality gate are described in [`docs/architecture.md`](docs/architecture.md).
 
 ## License
 

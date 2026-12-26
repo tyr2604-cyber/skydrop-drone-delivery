@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """SkyDrop explainer video renderer.
-Draws every frame with cairo (Astra robot presenter + animated scene panels),
+Draws every frame with cairo (Jarvis robot presenter + animated scene panels),
 pipes raw frames to ffmpeg one scene at a time.
 usage: render.py [still <scene> <t> out.png] | [scene <id>] | [all]
 """
@@ -225,9 +225,9 @@ def make_bg():
     s.flush()
     return np.ndarray((H, W, 4), np.uint8, s.get_data()).copy()
 
-# ---------------------------------------------------------------- Astra
-def draw_astra(c, cx, base_y, sc, t, mouth, blink, gesture=0.0, wave=False):
-    """Astra: silver robot, orange visor, navy pinstripe suit. (cx, base_y) = neck base."""
+# ---------------------------------------------------------------- Jarvis (robot host)
+def draw_jarvis(c, cx, base_y, sc, t, mouth, blink, gesture=0.0, wave=False):
+    """Jarvis: silver robot, orange visor, navy pinstripe suit. (cx, base_y) = neck base."""
     c.save(); c.translate(cx, base_y + math.sin(t * 1.6) * 3 * sc); c.scale(sc, sc)
     # --- suit / torso
     c.save()
@@ -301,7 +301,7 @@ def draw_astra(c, cx, base_y, sc, t, mouth, blink, gesture=0.0, wave=False):
         x = -48 + i * 16
         rgba(c, GOLD, 0.95); rrect(c, x - 4, -88 - mh / 2 + 4, 8, mh - 8, 3); c.fill()
     c.restore()
-    # --- arm / hand (gesture). Astra raises its LEFT hand (viewer's right), palm to camera,
+    # --- arm / hand (gesture). Jarvis raises its LEFT hand (viewer's right), palm to camera,
     #     so the thumb sits on the viewer's left and the INDEX finger is the one next to it.
     if gesture > 0.01:
         c.save()
@@ -880,12 +880,12 @@ class Renderer:
         c.push_group()
         VIS[sc["visual"]](c, t, sc)
         c.pop_group_to_source(); c.paint_with_alpha(ease(t / 0.35) * (1 - ease((t - sc["dur"] + 0.25) / 0.25)))
-        # Astra
+        # Jarvis
         blink_cycle = (t + idx * 1.3) % 3.7
         blink = max(0, 1 - abs(blink_cycle - 0.1) / 0.1) if blink_cycle < 0.2 else 0
         g, wave = gesture_for(sid, t, sc)
         mouth = env[min(i, len(env) - 1)]
-        draw_astra(c, 380, 640, 1.0, t + idx * 10, mouth, blink, g, wave)
+        draw_jarvis(c, 380, 640, 1.0, t + idx * 10, mouth, blink, g, wave)
         # subtitle
         s = subtitle_at(sc, t)
         if s: draw_subtitle(c, s, 1285 if True else 960)

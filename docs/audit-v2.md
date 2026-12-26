@@ -6,7 +6,7 @@ A full review of v1 (site, film, repository) before the v2 rebuild. Every item b
 
 | # | Problem in v1 | Fix in v2 |
 |---|---|---|
-| F1 | At 0:56 and 2:45 Astra raised its **second** finger, which reads as the middle finger instead of a "one idea" gesture | Hand rebuilt anatomically: left hand, palm to camera, thumb on the body side. The **index** finger (next to the thumb) points up and the thumb folds across the curled fingers |
+| F1 | At 0:56 and 2:45 the robot raised its **second** finger, which reads as the middle finger instead of a "one idea" gesture | Hand rebuilt anatomically: left hand, palm to camera, thumb on the body side. The **index** finger (next to the thumb) points up and the thumb folds across the curled fingers |
 | F2 | The waving hand at the end overlapped the "Build log" chip and the "Thanks for watching!" line | Hand moved beside the panel, never over it (verified on every gesture frame) |
 | F3 | The GitHub URL at the end overflowed its background card | The card is now sized from the measured text width |
 | F4 | The intro showed a stock Phantom 4 carrying a red case, which is not this project's drone or payload | Replaced with the brand sky card: a Phantom 3 above clouds with the thread-wrapped parcel on its line (the same art as the website hero) |
