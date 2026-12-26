@@ -189,27 +189,34 @@ This was a teenage prototype. As an engineer today I would add payload and endur
 
 ```text
 skydrop-drone-delivery/
-├── site/                     # GitHub Pages site (static, no build step, no dependencies)
+├── site/                     # GitHub Pages site (static, no build step)
 │   ├── index.html            # single-page case study, English by default
 │   └── assets/
-│       ├── css/style.css     # design system (tokens, responsive, reduced-motion)
+│       ├── css/style.css     # design system: tokens, sections, responsive, reduced-motion
+│       ├── js/main.js        # scroll scenes, language switch, schematic, gallery, lightbox
 │       ├── js/i18n.js        # German dictionary (English lives in the HTML)
-│       ├── js/main.js        # language switch, nav, tabs, charts, lightbox
+│       ├── vendor/           # GSAP + ScrollTrigger + Lenis (self-hosted)
 │       ├── fonts/            # self-hosted Inter (OFL), no third-party requests
-│       ├── img/              # cropped & cleaned project photos
+│       ├── img/v2/           # drone & kit cutouts, cloud layers, WebP photos
 │       └── video/            # explainer film (MP4), poster, subtitles (.srt/.vtt)
 ├── tools/video/              # reproducible film pipeline
 │   ├── script.json           # narration, scene by scene
-│   ├── tts.py                # Kokoro TTS → per-sentence audio + exact subtitle timings
+│   ├── tts.py                # Kokoro TTS → per-sentence audio + exact timings
 │   ├── timing.json           # generated timings (single source of truth)
-│   └── render.py             # cairo renderer: Astra avatar + animated scenes → ffmpeg
+│   ├── render.py             # cairo renderer: Astra avatar + animated scenes → ffmpeg
+│   └── assets/               # photos used in the film
 ├── docs/
+│   ├── audit-v2.md           # review of v1 and everything fixed in v2
 │   ├── video-storyboard.md   # millisecond-accurate shot list
 │   └── video-production.md   # how the film is produced
-├── .github/workflows/        # CI (HTML validation + link check) and Pages deployment
+├── .github/workflows/        # CI (HTML, JS, i18n, links) + Pages deployment
 ├── CHANGELOG.md
 └── LICENSE
 ```
+
+## Design
+
+The site is built like a product launch page: a **sky hero** where the drone rises out of the clouds and lowers its parcel as you scroll, a giant **image-filled wordmark**, pinned **key figures** (2.7× · 3.2× · 1 call · 0 lines of code), a **horizontal build log**, a **sticky schematic** that lights up step by step, a giant-word **delivery routine** and a giant footer wordmark. It uses smooth scrolling with GSAP ScrollTrigger and Lenis, all self-hosted, and respects `prefers-reduced-motion`. Everything is still readable without JavaScript. The v1 → v2 review is in [`docs/audit-v2.md`](docs/audit-v2.md).
 
 ## How the film was made
 

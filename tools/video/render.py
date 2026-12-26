@@ -9,8 +9,9 @@ import numpy as np, cairocffi as cairo, cv2, soundfile as sf
 
 W, H, FPS = 1920, 1080, 30
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMG = os.path.join(HERE, "..", "..", "site", "assets", "img")
-VID = os.path.join(HERE, "build")          # audio/, scenes/ are written here
+IMG = os.path.join(HERE, "assets")                                   # photos used in the film
+V2 = os.path.join(HERE, "..", "..", "site", "assets", "img", "v2")   # shared brand art (drone, clouds)
+VID = os.path.join(HERE, "build")                                    # audio/, scenes/ are written here
 TIMING = json.load(open(os.path.join(HERE, "timing.json")))
 GH_URL = "github.com/tyr2604-cyber/skydrop-drone-delivery"
 
@@ -94,6 +95,60 @@ def photo(path):
                                                bgra.shape[1], bgra.shape[0], bgra.shape[1] * 4)
         _surf[path] = (s, bgra)
     return _surf[path][0]
+
+def photo_rgba(path):
+    """Load a transparent image (webp/png) as a premultiplied cairo surface."""
+    if path not in _surf:
+        im = cv2.imread(path, cv2.IMREAD_UNCHANGED)
+        if im.shape[2] == 3: im = cv2.cvtColor(im, cv2.COLOR_BGR2BGRA)
+        a = im[..., 3:4].astype(np.uint16)
+        im[..., :3] = (im[..., :3].astype(np.uint16) * a // 255).astype(np.uint8)
+        im = np.ascontiguousarray(im)
+        srf = cairo.ImageSurface.create_for_data(memoryview(im.reshape(-1)), cairo.FORMAT_ARGB32, im.shape[1], im.shape[0], im.shape[1] * 4)
+        _surf[path] = (srf, im)
+    return _surf[path][0]
+
+def blit(c, srf, x, y, w, a=1.0):
+    sc = w / srf.get_width()
+    c.save(); c.translate(x, y); c.scale(sc, sc); c.set_source_surface(srf, 0, 0)
+    c.get_source().set_filter(cairo.FILTER_GOOD); c.paint_with_alpha(a); c.restore()
+
+def parcel(c, x, y, w, a=1.0):
+    h = w * 0.78
+    g = cairo.LinearGradient(x - w / 2, y, x + w / 2, y + h)
+    g.add_color_stop_rgba(0, 0.89, 0.69, 0.48, a); g.add_color_stop_rgba(1, 0.73, 0.51, 0.30, a)
+    c.set_source(g); rrect(c, x - w / 2, y, w, h, w * 0.08); c.fill()
+    rgba(c, (1, 1, 1), 0.95 * a); c.set_line_width(max(1.5, w * 0.025))
+    for q in (0.22, 0.4, 0.6, 0.78):
+        c.move_to(x - w / 2 + w * q, y); c.line_to(x - w / 2 + w * q + (q - 0.5) * w * 0.1, y + h)
+    for q in (0.55, 0.7): c.move_to(x - w / 2, y + h * q); c.line_to(x + w / 2, y + h * q)
+    c.stroke()
+    rgba(c, ORANGE, a); c.arc(x, y, w * 0.05, 0, 2 * math.pi); c.fill()
+
+def sky_card(c, x, y, w, h, t, a=1.0, r=26):
+    """Brand hero card: sky gradient, cloud bank, my-model Phantom with the parcel on its line."""
+    if a <= 0: return
+    rgba(c, (0, 0, 0), 0.3 * a); rrect(c, x + 8, y + 12, w, h, r); c.fill()
+    c.save(); rrect(c, x, y, w, h, r); c.clip()
+    g = cairo.LinearGradient(0, y, 0, y + h)
+    g.add_color_stop_rgba(0, 0.12, 0.34, 0.69, a); g.add_color_stop_rgba(0.6, 0.42, 0.65, 0.91, a); g.add_color_stop_rgba(1, 1.0, 0.83, 0.68, a)
+    c.set_source(g); c.paint()
+    clouds = photo_rgba(f"{V2}/clouds-front.webp")
+    cw = w * 2.2; drift = (t * 6) % 200
+    blit(c, clouds, x - w * 0.6 - drift, y + h * 0.62, cw, a)
+    drone = photo_rgba(f"{V2}/drone-hero-700.webp")
+    dw = w * 0.78; dh = dw * drone.get_height() / drone.get_width()
+    bob = math.sin(t * 1.8) * 6
+    dx = x + (w - dw) / 2; dy = y + h * 0.16 + bob
+    line = 40 + 80 * ease(t / 6)
+    tx = x + w / 2; ty = dy + dh * 0.86
+    rgba(c, (1, 1, 1), 0.95 * a); c.set_line_width(2.5); c.move_to(tx, ty); c.line_to(tx, ty + line); c.stroke()
+    blit(c, drone, dx, dy, dw, a)
+    sway = math.sin(t * 1.3) * 0.04
+    c.save(); c.translate(tx, ty + line); c.rotate(sway); parcel(c, 0, 0, w * 0.18, a); c.restore()
+    blit(c, clouds, x - w * 0.9 + drift * 0.6, y + h * 0.80, cw * 1.1, a)
+    c.restore()
+    rgba(c, (1, 1, 1), 0.14 * a); c.set_line_width(2); rrect(c, x, y, w, h, r); c.stroke()
 
 def photo_card(c, name, x, y, w, h, t, a=1.0, zoom=(1.0, 1.08), pan=(0, 0), r=26, dur=12):
     """Ken-Burns photo in a rounded card (cover fit)."""
@@ -246,28 +301,53 @@ def draw_astra(c, cx, base_y, sc, t, mouth, blink, gesture=0.0, wave=False):
         x = -48 + i * 16
         rgba(c, GOLD, 0.95); rrect(c, x - 4, -88 - mh / 2 + 4, 8, mh - 8, 3); c.fill()
     c.restore()
-    # --- arm / hand (gesture)
+    # --- arm / hand (gesture). Astra raises its LEFT hand (viewer's right), palm to camera,
+    #     so the thumb sits on the viewer's left and the INDEX finger is the one next to it.
     if gesture > 0.01:
         c.save()
-        hx, hy = 300, -40 + (1 - ease_out(gesture)) * 700
-        ang = math.sin(t * 9) * 0.28 if wave else 0.0
-        # sleeve
-        c.move_to(200, 520); c.line_to(320, 520); c.line_to(hx + 60, hy + 110); c.line_to(hx - 60, hy + 110); c.close_path()
-        rgba(c, (0.10, 0.15, 0.31)); c.fill()
-        rgba(c, (0.96, 0.97, 0.99)); rrect(c, hx - 62, hy + 78, 124, 30, 8); c.fill()
-        c.translate(hx, hy + 40); c.rotate(ang); c.scale(1.6, 1.6)
-        g = cairo.LinearGradient(-40, 0, 40, 0)
-        g.add_color_stop_rgb(0, 0.6, 0.64, 0.7); g.add_color_stop_rgb(0.5, 0.95, 0.96, 0.98); g.add_color_stop_rgb(1, 0.55, 0.59, 0.65)
-        c.set_source(g); rrect(c, -36, -60, 72, 70, 20); c.fill()
-        fingers = [(-30, -60, 16, 34), (-12, -60, 16, 38), (6, -60, 16, 36), (24, -56, 14, 30)] if wave else \
-                  [(-30, -64, 16, 18), (-12, -120, 16, 64), (6, -64, 16, 18), (24, -62, 14, 16)]
-        for (fx, fy, fw, fh) in fingers:
-            top = fy - fh + 4 if wave else fy
-            c.set_source(g); rrect(c, fx, top, fw, fh, 7); c.fill()
-            rgba(c, (0.35, 0.38, 0.43), 0.5); c.arc(fx + fw / 2, top + 6, 3, 0, 2 * math.pi); c.fill()
-        # thumb
-        c.set_source(g); c.save(); c.translate(-36, -20); c.rotate(-0.7); rrect(c, -8, -30, 16, 34, 7); c.fill(); c.restore()
-        rgba(c, ORANGE); c.arc(0, -25, 9, 0, 2 * math.pi); c.fill()
+        k = ease_out(gesture)
+        hx, hy = 238, -10 + (1 - k) * 640            # wrist position
+        ex, ey = 300, 520                              # elbow (below frame)
+        # forearm sleeve
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        g = cairo.LinearGradient(hx - 40, 0, hx + 40, 0)
+        g.add_color_stop_rgb(0, 0.08, 0.12, 0.26); g.add_color_stop_rgb(0.5, 0.14, 0.20, 0.38); g.add_color_stop_rgb(1, 0.07, 0.11, 0.24)
+        c.set_source(g); c.set_line_width(84); c.move_to(ex, ey); c.line_to(hx, hy + 70); c.stroke()
+        ang_arm = math.atan2(hx - ex, -(hy + 70 - ey))
+        c.save(); c.translate(hx, hy + 52); c.rotate(ang_arm)
+        rgba(c, (0.96, 0.97, 0.99)); rrect(c, -44, -8, 88, 26, 8); c.fill()
+        c.restore()
+        # hand
+        c.translate(hx, hy + 44)
+        c.rotate((math.sin(t * 8.5) * 0.22) if wave else 0.0)
+        c.scale(1.45, 1.45)
+        sil = cairo.LinearGradient(-36, 0, 36, 0)
+        sil.add_color_stop_rgb(0, 0.60, 0.64, 0.70); sil.add_color_stop_rgb(0.45, 0.96, 0.97, 0.99); sil.add_color_stop_rgb(1, 0.56, 0.60, 0.66)
+        edge = (0.36, 0.40, 0.46)
+        def capsule(x0, y0, length, w, ang):
+            c.save(); c.translate(x0, y0); c.rotate(ang)
+            c.set_source(sil); rrect(c, -w / 2, -length, w, length + w / 2, w / 2); c.fill()
+            rgba(c, edge, 0.55); c.set_line_width(1.4); rrect(c, -w / 2, -length, w, length + w / 2, w / 2); c.stroke()
+            rgba(c, edge, 0.6); c.set_line_width(1.6); c.move_to(-w / 2 + 3, -length * 0.5); c.line_to(w / 2 - 3, -length * 0.5); c.stroke()
+            c.restore()
+        if wave:
+            capsule(-34, -26, 30, 15, -1.0)                       # thumb, out to the left
+            for (x, L, a) in [(-23, 40, -0.16), (-8, 45, -0.05), (7, 42, 0.06), (22, 34, 0.17)]:
+                capsule(x, -66, L, 14, a)                         # index, middle, ring, pinky
+        else:
+            capsule(-19, -64, 52, 14.5, -0.03)                    # index finger pointing up
+            for x in (-3, 11, 24):                                # curled middle/ring/pinky
+                c.set_source(sil); rrect(c, x - 7.5, -80, 15, 22, 7); c.fill()
+                rgba(c, edge, 0.55); c.set_line_width(1.4); rrect(c, x - 7.5, -80, 15, 22, 7); c.stroke()
+        # palm
+        c.set_source(sil); rrect(c, -34, -72, 68, 74, 13); c.fill()
+        rgba(c, edge, 0.5); c.set_line_width(1.6); rrect(c, -34, -72, 68, 74, 13); c.stroke()
+        if not wave:                                              # thumb folded across the curled fingers
+            c.save(); c.translate(-31, -38); c.rotate(1.45)
+            c.set_source(sil); rrect(c, -7.5, -40, 15, 46, 7.5); c.fill()
+            rgba(c, edge, 0.6); c.set_line_width(1.4); rrect(c, -7.5, -40, 15, 46, 7.5); c.stroke()
+            c.restore()
+        rgba(c, ORANGE); c.arc(2, -22, 7, 0, 2 * math.pi); c.fill()
         c.restore()
     c.restore()
 
@@ -290,8 +370,7 @@ def v_intro(c, t, sc):
             if x + cw > PX + 620: x = PX + 10; row = 1
             else: row = 0 if i == 0 else row
             x += chip(c, s, x, PY + 480 + row * 66 - (1 - aa) * 20, 28, [SKY, ORANGE, GREEN][i], aa) + 14
-    photo_card(c, "02-payload-in-flight", PX + 640, PY + 60, 490, 590, t, appear(t, 0.5, 0.8),
-               zoom=(1.05, 1.18), pan=(0, -20), dur=sc["dur"])
+    sky_card(c, PX + 640, PY + 60, 490, 590, t, appear(t, 0.5, 0.8))
 
 def v_problem(c, t, sc):
     a = appear(t, 0.2)
@@ -485,8 +564,9 @@ def phone_icon(c, x, y, s, a, stripped=0.0, ring=0.0, t=0):
 def v_hack(c, t, sc):
     a = appear(t, 0.2)
     card(c, PX, PY, PW, 640, a)
-    text(c, "Phone-call winch trigger", PX + 40, PY + 60, 32, TEXT, a)
-    text(c, "schematic", PX + 40 + 420, PY + 60, 24, MUTED, a, False)
+    tw = text(c, "Phone-call winch trigger", PX + 40, PY + 60, 32, TEXT, a)
+    text(c, "schematic", PX + 56 + tw, PY + 60, 24, MUTED, a, False)
+    text(c, "ALL ON BOARD THE DRONE", PX + PW - 40, PY + 58, 18, ORANGE, a, True, "right")
     b = [beat(sc, i) for i in range(6)]
     # phone
     stripped = ease((t - b[1] - 1.5) / 1.5)
@@ -589,28 +669,40 @@ def v_flow(c, t, sc):
         rgba(c, (1, 1, 1), 0.5 * a)
         for d in (-30, 0, 30): c.arc(cxl + d, cyl, 26 if d == 0 else 20, 0, 2 * math.pi); c.fill()
     rgba(c, (0.30, 0.62, 0.32), a); c.rectangle(sx, sy + sh - 70, sw, 70); c.fill()
-    hx, hy = sx + 470, sy + sh - 70
+    hx, hy = sx + 565, sy + sh - 70
     house(c, hx, hy, 170, a)
-    gx = hx - 140  # drop spot in yard
-    # timeline of drone
+    gx = hx - 150  # drop spot in the yard
+    # timeline: restaurant (left) -> pick up the parcel -> fly -> lower -> release -> fly home
     t1, t2, t3, t4 = b[1], b[2], b[3], b[4]
+    ground = sy + sh - 70 - 34
+    # restaurant (pick-up point)
+    rx0 = sx + 120
+    rgba(c, (0.93, 0.90, 0.85), a); c.rectangle(rx0 - 70, sy + sh - 70 - 110, 140, 110); c.fill()
+    for k in range(7):
+        rgba(c, ORANGE if k % 2 == 0 else (1, 1, 1), a); c.rectangle(rx0 - 78 + k * 22.3, sy + sh - 70 - 128, 22.3, 22); c.fill()
+    rgba(c, (0.35, 0.25, 0.18), a); c.rectangle(rx0 - 18, sy + sh - 70 - 56, 36, 56); c.fill()
+    text(c, "RESTAURANT", rx0, sy + sh - 70 - 140, 16, BG1, a, True, "center")
+    bx = rx0 + 120                                   # parcel waits outside the door
+    hover_y = sy + 150; hang = 46
+    span = max(1.2, t3 - t2)
+    tA, tB, tC = t2 + span * 0.35, t2 + span * 0.5, t3
     if t < t2:
-        dx, dy = sx + 140, sy + 330; wrapped = ease((t - t1 - 0.5) / 3.0); on_drone = False
+        food_box(c, bx, ground, 70, a, ease((t - t1 - 0.3) / 2.5))
     else:
-        on_drone = True; wrapped = 1
-        p = ease((t - t2) / 2.2); dx = sx + 120 + (gx - sx - 120) * p; dy = sy + 140
-        if t >= t4 + 1.6:
-            q = ease((t - t4 - 1.6) / 2.5); dx = gx - q * 500; dy = sy + 140 - q * 260
-    if not on_drone:
-        food_box(c, dx, dy, 120, a, wrapped)
-        text(c, "order", dx, dy + 90, 24, BG1, a, True, "center")
-    else:
+        if t < tA:
+            q = ease((t - t2) / (tA - t2)); dx = (sx - 120) + (bx - sx + 120) * q; dy = sy + 40 + (hover_y - sy - 40) * q
+            boxy = ground                                # still on the ground, line pays out to it
+        elif t < tB:
+            dx, dy = bx, hover_y; q = ease((t - tA) / (tB - tA)); boxy = ground + (dy + 50 + hang - ground) * q
+        elif t < t4 + 1.6:
+            q = ease((t - tB) / (tC - tB)) if t < tC else 1.0
+            dx = bx + (gx - bx) * q; dy = hover_y; boxy = dy + 50 + hang
+            if t >= t3:                                  # call -> winch lowers the parcel
+                boxy += (ground - boxy) * ease((t - t3 - 0.5) / 2.5)
+        else:
+            q = ease((t - t4 - 1.6) / 2.5); dx = gx - q * 520; dy = hover_y - q * 240; boxy = None
         drone_icon(c, dx, dy, 170, a, t)
-        line = 0.0
-        if t >= t3: line = ease((t - t3 - 0.5) / 2.5)
-        released = t >= t4 + 0.6
-        top = dy + 50; ground = sy + sh - 70 - 34
-        boxy = top + 40 + (ground - top - 40) * line
+        top = dy + 50; released = t >= t4 + 0.6
         if not released:
             rgba(c, (1, 1, 1), 0.95 * a); c.set_line_width(2.5); c.move_to(dx, top); c.line_to(dx, boxy - 30); c.stroke()
             food_box(c, dx, boxy, 70, a)
@@ -618,13 +710,12 @@ def v_flow(c, t, sc):
             food_box(c, gx, ground, 70, a)
             rl = 1 - ease((t - t4 - 0.6) / 1.0)
             if rl > 0:
-                rgba(c, (1, 1, 1), 0.95 * a); c.set_line_width(2.5); c.move_to(dx, top); c.line_to(dx, top + (boxy - top) * rl); c.stroke()
+                rgba(c, (1, 1, 1), 0.95 * a); c.set_line_width(2.5); c.move_to(dx, top); c.line_to(dx, top + (ground - 30 - top) * rl); c.stroke()
             ck = clamp((t - t4 - 1.0) / 0.5)
             if ck > 0:
                 rgba(c, (1, 1, 1), 0.9 * ck); c.arc(gx + 60, ground - 60, 30, 0, 2 * math.pi); c.fill()
                 check(c, gx + 60, ground - 60, 34, (0.15, 0.6, 0.3), ck, ck)
         if t3 <= t < t4 + 0.6:
-            ring = 1.0
             for k in range(3):
                 rr = 20 + ((t * 1.6 + k / 3) % 1) * 50
                 rgba(c, GREEN, 1 - ((t * 1.6 + k / 3) % 1)); c.set_line_width(4); c.arc(dx + 70, dy - 30, rr, -2.4, -0.7); c.stroke()
@@ -673,7 +764,7 @@ def v_lessons(c, t, sc):
         text(c, s, PX + 160, y + 104, 26, MUTED, aa, False)
     a4 = appear(t, b[4], 0.5)
     if a4 > 0:
-        text(c, "If I built it today:", PX, PY + 545, 30, TEXT, a4)
+        text(c, "If he built it today:", PX, PY + 545, 30, TEXT, a4)
         x = PX
         for i, s in enumerate(["ESP32 / MCU", "GPS waypoints", "Telemetry", "Proper drone permits"]):
             aa = appear(t, b[4] + 0.6 + i * 0.6)
@@ -684,11 +775,12 @@ def v_outro(c, t, sc):
     text(c, "SkyDrop", PX + 4, PY + 200, 140, TEXT, a, family="Inter Display")
     text(c, "DIY drone delivery · case study", PX + 10, PY + 260, 38, MUTED, a, False)
     b = beat(sc, 1); aa = appear(t, b)
-    card(c, PX, PY + 320, 1000, 120, aa, fill=SKY, fa=0.08)
-    # github mark-ish circle
-    rgba(c, TEXT, aa); c.arc(PX + 62, PY + 380, 30, 0, 2 * math.pi); c.fill()
-    rgba(c, BG2, aa); c.arc(PX + 62, PY + 386, 14, 0, 2 * math.pi); c.fill(); c.arc(PX + 62, PY + 368, 9, 0, 2 * math.pi); c.fill()
-    text(c, GH_URL, PX + 115, PY + 395, 38, TEXT, aa)
+    font(c, 34, True); uw = c.text_extents(GH_URL)[4]
+    cw = min(PW, uw + 150)                      # card always wider than the URL it holds
+    card(c, PX, PY + 320, cw, 112, aa, fill=SKY, fa=0.08)
+    rgba(c, TEXT, aa); c.arc(PX + 58, PY + 376, 28, 0, 2 * math.pi); c.fill()
+    rgba(c, BG2, aa); c.arc(PX + 58, PY + 382, 13, 0, 2 * math.pi); c.fill(); c.arc(PX + 58, PY + 365, 8, 0, 2 * math.pi); c.fill()
+    text(c, GH_URL, PX + 106, PY + 388, 34, TEXT, aa)
     x = PX
     for i, s in enumerate(["Build log", "Diagrams", "Photos", "EN | DE"]):
         a2 = appear(t, b + 1.0 + i * 0.4)
@@ -712,12 +804,39 @@ def envelope(sid, n):
     for i in range(n): v = v + (env[i] - v) * (0.6 if env[i] > v else 0.3); out[i] = min(1, v)
     return out
 
+MAX_CUE = 78   # characters per on-screen cue (two comfortable lines)
+
+def cue_chunks(sub):
+    """Split one narrated sentence into readable cues; time shared by character count."""
+    txt = sub["text"]
+    for k, v in SUB_FIX.items(): txt = txt.replace(k, v)
+    if len(txt) <= MAX_CUE: return [(sub["start"], sub["end"], txt)]
+    n_parts = math.ceil(len(txt) / MAX_CUE); parts = []; rest = txt
+    while len(parts) < n_parts - 1:
+        target = len(rest) / (n_parts - len(parts)); best = None
+        for i, ch in enumerate(rest):
+            if ch != " ": continue
+            prev = rest[:i].rstrip()
+            if len(prev) > MAX_CUE or len(rest) - i > MAX_CUE * (n_parts - len(parts) - 1) + 8 and False: continue
+            nxt = rest[i + 1:].split(" ", 1)[0].lower()
+            bonus = 34 if prev.endswith((".", "!", "?", ":")) else 22 if prev.endswith(",") else 0
+            if bonus and len(prev) < target * 0.6: bonus = 0
+            if not bonus and nxt in ("and", "when", "with", "that", "but", "so", "instead", "using", "or"): bonus = 12
+            score = abs(i - target) - bonus
+            if best is None or score < best[0]: best = (score, i)
+        i = best[1]; parts.append(rest[:i].strip()); rest = rest[i:].strip()
+    parts.append(rest)
+    total = sum(len(p) for p in parts); t0 = sub["start"]; dur = sub["end"] - sub["start"]; out = []
+    for p in parts:
+        t1 = t0 + dur * len(p) / total; out.append((t0, t1, p)); t0 = t1
+    return out
+
 def subtitle_at(sc, t):
     for s in sc["subs"]:
         if s["start"] - 0.05 <= t <= s["end"] + 0.25:
-            txt = s["text"]
-            for k, v in SUB_FIX.items(): txt = txt.replace(k, v)
-            return txt
+            chunks = cue_chunks(s)
+            for (a, b, p) in chunks:
+                if t < b or p is chunks[-1][2]: return p
     return None
 
 def draw_subtitle(c, s, cx, maxw=1080):

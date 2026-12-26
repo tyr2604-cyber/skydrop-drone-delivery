@@ -5,19 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SkyDrop: DIY drone delivery that tripled a restaurant's orders</title>
   <meta name="description" content="Case study: a teenage hardware hack. A DJI Phantom, a release hook, a re-soldered BMS and a phone-call-triggered winch turned a small restaurant's delivery into a hit: 2.7× revenue, 3.2× delivery orders.">
-  <meta name="theme-color" content="#0a1022">
+  <meta name="theme-color" content="#2a63b8">
+  <link rel="canonical" href="https://tyr2604-cyber.github.io/skydrop-drone-delivery/">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tyr2604-cyber.github.io/skydrop-drone-delivery/">
   <meta property="og:title" content="SkyDrop: DIY drone delivery">
   <meta property="og:description" content="A hobby drone, a gutted push-button phone and grandma's thread: 2.7× revenue for a small restaurant.">
-  <meta property="og:image" content="assets/video/poster.jpg">
+  <meta property="og:image" content="https://tyr2604-cyber.github.io/skydrop-drone-delivery/assets/video/poster.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a1022'/%3E%3Cpath d='M14 24h36M20 24v-4M44 24v-4' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='24' y='22' width='16' height='9' rx='4' fill='%23fff'/%3E%3Cpath d='M32 31v12' stroke='%23fff' stroke-width='2'/%3E%3Crect x='25' y='43' width='14' height='10' rx='2' fill='%23ff8f33'/%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/v2/drone-hero.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<!-- Intro loader (JS only, skipped with reduced motion) -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-word"><span>S</span><span>k</span><span>y</span><span>D</span><span>r</span><span>o</span><span>p</span></div>
+  <div class="loader-count"><span id="loaderNum">0</span>%</div>
+</div>
+
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <!-- Language switch: always on the side, English by default -->
@@ -25,278 +38,297 @@
   <span class="pill" aria-hidden="true"></span>
   <button type="button" data-lang="en" aria-pressed="true" title="English">EN</button>
   <button type="button" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
-  <span class="label" data-i18n="lang.label">Language</span>
 </div>
 
 <header class="nav" id="nav">
-  <div class="container">
-    <a class="brand" href="#top" aria-label="SkyDrop home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#111b36"/><path d="M14 24h36M20 24v-4M44 24v-4" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="24" y="22" width="16" height="9" rx="4" fill="#fff"/><path d="M32 31v12" stroke="#fff" stroke-width="2"/><rect x="25" y="43" width="14" height="10" rx="2" fill="#ff8f33"/></svg>
-      SkyDrop
-    </a>
-    <nav aria-label="Sections">
-      <ul id="menu">
-        <li><a href="#film" data-i18n="nav.film">Film</a></li>
-        <li><a href="#story" data-i18n="nav.story">Story</a></li>
-        <li><a href="#how" data-i18n="nav.how">How it works</a></li>
-        <li><a href="#details" data-i18n="nav.details">Engineering</a></li>
-        <li><a href="#results" data-i18n="nav.results">Results</a></li>
-        <li><a href="#skills" data-i18n="nav.skills">Takeaways</a></li>
-        <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
-      </ul>
-    </nav>
-    <div style="display:flex;gap:10px;align-items:center">
-      <a class="nav-gh" href="https://github.com/tyr2604-cyber/skydrop-drone-delivery" target="_blank" rel="noopener">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        <span>GitHub</span>
-      </a>
-      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
-    </div>
+  <a class="brand" href="#top" aria-label="SkyDrop">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22h44M17 22v-5M47 22v-5" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="22" y="19" width="20" height="10" rx="5" fill="currentColor"/><path d="M32 29v14" stroke="currentColor" stroke-width="2.5"/><rect x="24" y="43" width="16" height="12" rx="2.5" fill="#ff7a1a"/></svg>
+    <span>SkyDrop</span>
+  </a>
+  <nav aria-label="Sections">
+    <ul id="menu">
+      <li><a href="#story" data-i18n="nav.story">Story</a></li>
+      <li><a href="#hack" data-i18n="nav.hack">The hack</a></li>
+      <li><a href="#delivery" data-i18n="nav.delivery">Delivery</a></li>
+      <li><a href="#build" data-i18n="nav.build">Engineering</a></li>
+      <li><a href="#results" data-i18n="nav.results">Results</a></li>
+      <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <a class="btn btn-sm btn-glass" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span data-i18n="nav.film">Watch the film</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
 
 <main id="main">
-<!-- ================= HERO ================= -->
-<section class="hero" id="top">
-  <div class="container hero-grid">
-    <div class="reveal">
-      <span class="eyebrow" data-i18n="hero.eyebrow">Case study · Hardware prototyping</span>
-      <h1>Sky<span>Drop</span></h1>
-      <p class="tagline" data-i18n="hero.tagline">The hobby drone that tripled a restaurant's deliveries.</p>
-      <p class="lead" data-i18n-html="hero.lead">As a teenager I turned my DJI Phantom, a gutted push-button phone and a spool of my grandmother's thread into a <strong>real drone delivery service</strong> for a tiny local restaurant. One season later, revenue was up <strong>2.7×</strong>.</p>
-      <div class="cta">
-        <a class="btn primary" href="#film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="hero.cta1">Watch the 3-minute film</span></a>
-        <a class="btn" href="#story"><span data-i18n="hero.cta2">Read the story</span> <span aria-hidden="true">↓</span></a>
-      </div>
-    </div>
-    <div class="hero-visual reveal">
-      <div class="photo"><img src="assets/img/02-payload-in-flight.jpg" alt="White quadcopter carrying a red case on a release hook against a blue sky" data-i18n-alt="alt.hero" width="960" height="860"></div>
-      <div class="float-card a"><span class="dot" style="background:rgba(255,143,51,.15);color:var(--orange)">📞</span><span data-i18n-html="hero.float1"><b>1 call</b><br>lowers the order</span></div>
-      <div class="float-card b"><span class="dot" style="background:rgba(90,219,143,.15);color:var(--green)">↑</span><span data-i18n-html="hero.float2"><b style="color:var(--green)">3.2×</b><br>delivery orders</span></div>
-    </div>
-  </div>
-  <div class="container">
-    <div class="metrics">
-      <div class="metric reveal" style="--c:var(--orange)"><div class="num" data-count="2.7" data-suffix="×">2.7×</div><div class="lbl" data-i18n="m1">revenue vs. the previous year</div></div>
-      <div class="metric reveal" style="--c:var(--sky)"><div class="num" data-count="3.2" data-suffix="×">3.2×</div><div class="lbl" data-i18n="m2">more delivery orders</div></div>
-      <div class="metric reveal" style="--c:var(--gold)"><div class="num">1</div><div class="lbl" data-i18n="m3">phone call lowers the order</div></div>
-      <div class="metric reveal" style="--c:var(--green)"><div class="num">0</div><div class="lbl" data-i18n="m4">lines of code: pure hardware hacking</div></div>
+
+<!-- ======================= 1. HERO ======================= -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <div class="hero-sky" aria-hidden="true"></div>
+  <div class="hero-sun" aria-hidden="true"></div>
+  <img class="cloud cloud-back" src="assets/img/v2/clouds-back.webp" alt="" aria-hidden="true" width="2400" height="700">
+  <div class="hero-word" aria-hidden="true">SKYDROP</div>
+  <img class="cloud cloud-mid" src="assets/img/v2/clouds-mid.webp" alt="" aria-hidden="true" width="2400" height="640">
+
+  <div class="hero-copy">
+    <p class="eyebrow light" data-i18n="hero.eyebrow">Case study · Hardware prototyping</p>
+    <h1 id="heroTitle" class="hero-title"><span class="line"><span data-i18n="hero.t1">Delivered</span></span> <span class="line"><span data-i18n="hero.t2">from the sky.</span></span></h1>
+    <p class="hero-lead" data-i18n-html="hero.lead">As a teenager I turned a DJI Phantom, a gutted push-button phone and a spool of my grandmother's thread into a <strong>real drone delivery service</strong>. One season later the restaurant's revenue was <strong>2.7×</strong>.</p>
+    <div class="cta">
+      <a class="btn btn-light" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span data-i18n="hero.cta1">Watch the 3-min film</span></a>
+      <a class="btn btn-glass" href="#story"><span data-i18n="hero.cta2">Read the story</span><span aria-hidden="true">↓</span></a>
     </div>
   </div>
-</section>
 
-<!-- ================= FILM ================= -->
-<section id="film" style="padding-top:40px">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="film.eyebrow">The film</span>
-      <h2 data-i18n="film.title">Three minutes, the whole story</h2>
-      <p class="lead" data-i18n="film.lead">Astra, our robot host, walks you through every step: the idea, the hardware, the phone-call hack and the results.</p>
-    </div>
-    <div class="film-wrap reveal">
-      <video controls preload="metadata" playsinline poster="assets/video/poster.jpg">
-        <source src="assets/video/skydrop-explainer.mp4" type="video/mp4">
-        <a href="assets/video/skydrop-explainer.mp4" data-i18n="film.fallback">Download the film (MP4)</a>
-      </video>
-    </div>
-    <div class="film-meta reveal">
-      <span class="tag" style="--c:var(--orange)"><i></i>3:23</span>
-      <span class="tag" style="--c:var(--sky)"><i></i><span data-i18n="film.t1">English voice-over</span></span>
-      <span class="tag" style="--c:var(--green)"><i></i><span data-i18n="film.t2">English subtitles (burned in)</span></span>
-      <a class="tag" href="assets/video/skydrop-explainer.en.srt" download style="--c:var(--gold)"><i></i><span data-i18n="film.t3">Subtitles .srt</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= AT A GLANCE ================= -->
-<section id="glance" style="padding-top:20px">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="glance.eyebrow">At a glance</span>
-      <h2 data-i18n="glance.title">Problem → solution → impact</h2>
-    </div>
-    <div class="glance">
-      <article class="g-card reveal" style="--c:var(--red)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3 data-i18n="glance.p.t">The problem</h3>
-        <p data-i18n="glance.p.d">A small shop-restaurant offered delivery, but almost nobody used it: a few sushi sets and burgers a day and long, idle hours.</p>
-      </article>
-      <article class="g-card reveal" style="--c:var(--orange)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h18M6 8V6M18 8V6"/><rect x="9" y="7" width="6" height="4" rx="1.5"/><path d="M12 11v5"/><rect x="9.5" y="16" width="5" height="4" rx="1"/></svg></div>
-        <h3 data-i18n="glance.s.t">The solution</h3>
-        <p data-i18n="glance.s.d">Deliver by air: a DJI Phantom with a release hook, a stronger battery and a phone-triggered winch that lowers the order gently on a line.</p>
-      </article>
-      <article class="g-card reveal" style="--c:var(--green)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
-        <h3 data-i18n="glance.r.t">The impact</h3>
-        <p data-i18n="glance.r.d">By the end of the season revenue was 2.7× and delivery orders 3.2× the previous year. The drone became the restaurant's best advert.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= STORY ================= -->
-<section id="story">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="story.eyebrow">Build log</span>
-      <h2 data-i18n="story.title">How it happened, step by step</h2>
-      <p class="lead" data-i18n="story.lead">Nine chapters from a quiet summer job to a delivery service people ordered from just to watch it arrive.</p>
-    </div>
-    <div class="timeline">
-      <article class="chapter reveal"><div class="n">01</div><div class="body">
-        <div><div class="kicker" data-i18n="c1.k">The starting point</div><h3 data-i18n="c1.t">A summer job with nothing to deliver</h3>
-        <p data-i18n-html="c1.p1">As a teenager I was already deep into drones: flying, tinkering, reading every forum thread I could find. One summer I took a side job as a delivery runner for a small local shop that also ran a little restaurant.</p>
-        <p data-i18n-html="c1.p2">There was one catch: <strong>there was hardly anything to deliver.</strong> Delivery was a side service almost nobody used, and the few orders that did come in were sushi sets and burgers: small, compact and light.</p></div>
-      </div></article>
-
-      <article class="chapter reveal"><div class="n">02</div><div class="body with-img">
-        <div><div class="kicker" data-i18n="c2.k">The spark</div><h3 data-i18n="c2.t">Light orders + a drone = ?</h3>
-        <p data-i18n-html="c2.p1">I owned a DJI Phantom. The orders were light, and a drone can lift light things. The connection was instant: <strong>what if the food simply flew to the customer?</strong></p>
-        <p data-i18n="c2.p2">Not a gimmick, but a real delivery channel that people would actually want to try, and that would get the restaurant talked about.</p></div>
-        <figure><img src="assets/img/01-my-phantom-kit.jpg" alt="My DJI Phantom with its remote controller, battery and spare propellers" data-i18n-alt="alt.kit" loading="lazy" data-lb="0"><figcaption data-i18n="cap.kit">My own Phantom kit, where it all began.</figcaption></figure>
-      </div></article>
-
-      <article class="chapter reveal"><div class="n">03</div><div class="body with-img">
-        <div><div class="kicker" data-i18n="c3.k">Hardware · step 1</div><h3 data-i18n="c3.t">A release hook under the drone</h3>
-        <p data-i18n-html="c3.p1">I ordered a <strong>payload release system</strong> from an online store: a carbon mounting plate, a small servo-driven hook (the “thrower”) and silicone fasteners that clamp onto the Phantom's landing gear. A button on the remote opens the hook.</p>
-        <p data-i18n-html="c3.p2">That solved <em>letting go</em> of a package. It did not solve <em>putting it down gently</em>. More on that in chapter 05.</p></div>
-        <figure><img src="assets/img/03-drop-system-kit.jpg" alt="Contents of the payload release kit: servo thrower, carbon plate, lines, fasteners and cables" data-i18n-alt="alt.dropkit" loading="lazy" data-lb="2"><figcaption data-i18n="cap.dropkit">The release kit: thrower, carbon plate, lines and fasteners.</figcaption></figure>
-      </div></article>
-
-      <article class="chapter reveal"><div class="n">04</div><div class="body">
-        <div><div class="kicker" data-i18n="c4.k">Hardware · step 2</div><h3 data-i18n="c4.t">More power, with no complaints from the drone</h3>
-        <p data-i18n-html="c4.p1">Extra payload means more current draw and shorter flights. I sourced a <strong>high-current, high-capacity battery</strong> and <strong>re-soldered the Phantom's original BMS board onto it</strong>.</p>
-        <p data-i18n-html="c4.p2">Why bother? DJI's “smart” batteries talk to the flight controller. Without the original board the drone throws battery errors or simply refuses to fly. With it, the drone saw its familiar battery, just with more energy inside.</p>
-        <p class="callout" data-i18n="c4.call">Lesson: when you modify a closed system, keep its interfaces intact. Change what is inside and keep the handshake the same.</p></div>
-      </div></article>
-
-      <article class="chapter reveal"><div class="n">05</div><div class="body">
-        <div><div class="kicker" data-i18n="c5.k">The real challenge</div><h3 data-i18n="c5.t">Dropping a burger isn't delivery. It's an attack.</h3>
-        <p data-i18n-html="c5.p1">Food has to arrive intact, and nobody wants a box falling out of the sky. The order had to be <strong>lowered on a line</strong> and only released once it was on the ground.</p>
-        <p data-i18n-html="c5.p2">That meant a winch and a way to trigger it remotely. The constraints: <strong>no spare channel on the remote</strong> and, back then, <strong>no microcontroller experience</strong>. I had to think differently.</p></div>
-      </div></article>
-
-      <article class="chapter reveal"><div class="n">06</div><div class="body">
-        <div><div class="kicker" data-i18n="c6.k">The hack</div><h3 data-i18n="c6.t">A phone call as a remote control</h3>
-        <p data-i18n-html="c6.p1">I took an old push-button phone and stripped it down: <strong>screen out, speaker out.</strong> Then I desoldered its tiny vibration motor and <strong>soldered a relay onto the motor pads</strong>. Finally I blocked every incoming number except my own.</p>
-        <p data-i18n-html="c6.p2">When I called that phone, the voltage that normally buzzed the vibration motor energised the relay coil. The relay switched a separate, <strong>stronger motor</strong> that unwound the line and lowered the box.</p>
-        <p class="callout" data-i18n="c6.call">The result: a cheap, robust wireless trigger whose range was “wherever there's mobile coverage”, with zero lines of code.</p></div>
-      </div></article>
-
-      <article class="chapter reveal"><div class="n">07</div><div class="body">
-        <div><div class="kicker" data-i18n="c7.k">Packaging</div><h3 data-i18n="c7.t">Grandma's thread</h3>
-        <p data-i18n-html="c7.p1">Every order went into a box, wrapped tightly with the <strong>thin, strong threads my grandmother had given me</strong>. Simple, light and almost free, and it kept burgers and sushi from shifting during flight and descent.</p></div>
-      </div></article>
-
-      <article class="chapter reveal"><div class="n">08</div><div class="body">
-        <div><div class="kicker" data-i18n="c8.k">Operations</div><h3 data-i18n="c8.t">Going live</h3>
-        <p data-i18n-html="c8.p1">Each delivery followed the same routine: <strong>pack → fly → call → release → return</strong>. Customers came out to watch, filmed it and told their friends. The drone did more marketing than any flyer ever could. <a href="#how">See the full sequence ↓</a></p></div>
-      </div></article>
-
-      <article class="chapter reveal"><div class="n">09</div><div class="body">
-        <div><div class="kicker" data-i18n="c9.k">Outcome</div><h3 data-i18n="c9.t">The till doesn't lie</h3>
-        <p data-i18n-html="c9.p1">When the season ended and the till was counted, the owner told me revenue was <strong>2.7× the previous year</strong> and the number of delivery receipts had grown about <strong>3.2×</strong>. <a href="#results">Details ↓</a></p></div>
-      </div></article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= HOW IT WORKS ================= -->
-<section id="how">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="how.eyebrow">System architecture</span>
-      <h2 data-i18n="how.title">How it works</h2>
-      <p class="lead" data-i18n="how.lead">Three independent subsystems, each solved with the simplest thing that works: power, release and lowering.</p>
-    </div>
-    <div class="diagram reveal" role="img" aria-label="System diagram" data-i18n-aria="how.aria">
-      <svg viewBox="0 0 1100 470" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3afc7"/></marker>
-          <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff8f33"/></marker>
-          <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5adb8f"/></marker>
-        </defs>
-        <style>
-          .bx{fill:#111b36;stroke:rgba(255,255,255,.18);stroke-width:1.5}
-          .t{fill:#eef2fa;font-size:16px;font-weight:700}
-          .s{fill:#a3afc7;font-size:13px}
-          .grp{fill:none;stroke-dasharray:6 6;stroke-width:1.5}
-          .gl{font-size:12px;font-weight:800;letter-spacing:.12em}
-        </style>
-        <!-- groups -->
-        <rect class="grp" x="20" y="20" width="330" height="430" rx="18" stroke="#54c2f7"/>
-        <text class="gl" x="40" y="48" fill="#54c2f7" data-i18n="d.g1">GROUND / PILOT</text>
-        <rect class="grp" x="380" y="20" width="700" height="430" rx="18" stroke="#ff8f33"/>
-        <text class="gl" x="400" y="48" fill="#ff8f33" data-i18n="d.g2">ON THE DRONE</text>
-        <!-- ground -->
-        <rect class="bx" x="50" y="80" width="270" height="78" rx="14"/>
-        <text class="t" x="70" y="113" data-i18n="d.rc">DJI remote controller</text>
-        <text class="s" x="70" y="137" data-i18n="d.rc.s">flight + release button</text>
-        <rect class="bx" x="50" y="300" width="270" height="78" rx="14"/>
-        <text class="t" x="70" y="333" data-i18n="d.myphone">My mobile phone</text>
-        <text class="s" x="70" y="357" data-i18n="d.myphone.s">the only whitelisted caller</text>
-        <!-- drone side -->
-        <rect class="bx" x="420" y="70" width="240" height="78" rx="14"/>
-        <text class="t" x="440" y="103" data-i18n="d.fc">Flight controller</text>
-        <text class="s" x="440" y="127">DJI Phantom</text>
-        <rect class="bx" x="420" y="180" width="240" height="78" rx="14"/>
-        <text class="t" x="440" y="213" data-i18n="d.batt">High-capacity battery</text>
-        <text class="s" x="440" y="237" data-i18n="d.batt.s">+ original BMS (re-soldered)</text>
-        <rect class="bx" x="800" y="70" width="250" height="78" rx="14"/>
-        <text class="t" x="820" y="103" data-i18n="d.hook">Release hook (servo)</text>
-        <text class="s" x="820" y="127" data-i18n="d.hook.s">opens on RC button</text>
-        <rect class="bx" x="420" y="300" width="240" height="78" rx="14"/>
-        <text class="t" x="440" y="333" data-i18n="d.phone">Gutted push-button phone</text>
-        <text class="s" x="440" y="357" data-i18n="d.phone.s">vibro pads → relay coil</text>
-        <rect class="bx" x="700" y="300" width="150" height="78" rx="14"/>
-        <text class="t" x="720" y="333" data-i18n="d.relay">Relay</text>
-        <text class="s" x="720" y="357" data-i18n="d.relay.s">switches power</text>
-        <rect class="bx" x="890" y="300" width="160" height="78" rx="14"/>
-        <text class="t" x="910" y="333" data-i18n="d.winch">Winch motor</text>
-        <text class="s" x="910" y="357" data-i18n="d.winch.s">spool + line</text>
-        <rect x="925" y="405" width="90" height="34" rx="6" fill="#ff8f33" opacity=".9"/>
-        <text x="970" y="427" text-anchor="middle" style="fill:#1a1206;font-size:13px;font-weight:800" data-i18n="d.box">ORDER BOX</text>
-        <!-- links -->
-        <path d="M320 119 H420" stroke="#a3afc7" stroke-width="2.5" marker-end="url(#ar)"/>
-        <text class="s" x="370" y="108" text-anchor="middle" data-i18n="d.l.radio">radio link</text>
-        <path d="M660 109 H800" stroke="#a3afc7" stroke-width="2.5" marker-end="url(#ar)"/>
-        <text class="s" x="690" y="98" data-i18n="d.l.servo">release signal</text>
-        <path d="M540 180 V148" stroke="#5adb8f" stroke-width="2.5" marker-end="url(#ag)"/>
-        <text class="s" x="550" y="170" data-i18n="d.l.data">power + battery data ✓</text>
-        <path d="M320 339 H420" stroke="#ff8f33" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ao)"/>
-        <text class="s" x="370" y="328" text-anchor="middle" data-i18n="d.l.call">GSM call</text>
-        <path d="M660 339 H700" stroke="#ff8f33" stroke-width="2.5" marker-end="url(#ao)"/>
-        <path d="M850 339 H890" stroke="#ff8f33" stroke-width="2.5" marker-end="url(#ao)"/>
-        <path d="M970 378 V405" stroke="#eef2fa" stroke-width="2" />
-        <path d="M660 240 H775 V300" stroke="#a3afc7" stroke-width="2" stroke-dasharray="4 5" fill="none" marker-end="url(#ar)"/>
-        <text class="s" x="682" y="232" data-i18n="d.l.pwr">winch power</text>
+  <div class="drone-rig" id="droneRig" aria-hidden="true">
+    <div class="rig-in">
+    <img class="drone-img" src="assets/img/v2/drone-hero.webp" srcset="assets/img/v2/drone-hero-700.webp 700w, assets/img/v2/drone-hero.webp 1400w" sizes="(max-width: 700px) 86vw, 560px" alt="" width="1400" height="935" fetchpriority="high">
+    <div class="tether" id="tether"></div>
+    <div class="parcel" id="parcel">
+      <svg viewBox="0 0 120 100" aria-hidden="true">
+        <defs><linearGradient id="kraft" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e2b07a"/><stop offset="1" stop-color="#b9824c"/></linearGradient></defs>
+        <path d="M60 2 L60 14" stroke="#fff" stroke-width="2"/>
+        <rect x="8" y="14" width="104" height="80" rx="8" fill="url(#kraft)"/>
+        <path d="M8 34h104" stroke="#9c6a3a" stroke-width="2" opacity=".55"/>
+        <g stroke="#fff" stroke-width="2.2" opacity=".95" fill="none"><path d="M28 14l-6 80M48 14l-4 80M72 14l4 80M92 14l6 80M8 58h104M8 70h104"/></g>
+        <circle cx="60" cy="14" r="4" fill="#ff7a1a"/>
       </svg>
     </div>
+    </div>
+  </div>
 
-    <div class="flow-steps">
-      <div class="step reveal"><h3 data-i18n="f1.t">Pack</h3><p data-i18n="f1.d">The order is boxed, wrapped tight with thread and clipped to the line under the hook.</p></div>
-      <div class="step reveal"><h3 data-i18n="f2.t">Fly &amp; hover</h3><p data-i18n="f2.d">Fly to the customer's address and hover at a safe height above a clear drop spot.</p></div>
-      <div class="step reveal"><h3 data-i18n="f3.t">Call → lower</h3><p data-i18n="f3.d">Call the onboard phone: relay → winch motor → the box descends on its line.</p></div>
-      <div class="step reveal"><h3 data-i18n="f4.t">Release → return</h3><p data-i18n="f4.d">Box on the ground → press the RC button → the hook opens → fly home.</p></div>
+  <img class="cloud cloud-front" src="assets/img/v2/clouds-front.webp" alt="" aria-hidden="true" width="2400" height="760">
+  <div class="hero-scroll" aria-hidden="true"><span data-i18n="hero.scroll">Scroll</span><i></i></div>
+</section>
+
+<!-- ======================= 2. MASK WORD + STATEMENT ======================= -->
+<section class="intro paper" id="intro">
+  <div class="mask-wrap" aria-hidden="true">
+    <div class="mask-word" id="maskWord">SKYDROP</div>
+  </div>
+  <div class="container narrow">
+    <div class="chevrons" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="statement" id="statement" data-i18n="intro.statement">This isn't just a story about drones. It's about a quiet summer job, an old phone, grandma's thread and a small restaurant that grew 2.7× in a single season.</p>
+  </div>
+</section>
+
+<!-- ======================= 3. NUMBERS (Ultra style) ======================= -->
+<section class="numbers dark" id="numbers" aria-label="Key figures" data-i18n-aria="num.aria">
+  <div class="num-stage">
+    <div class="num-bgword" aria-hidden="true">SKYDROP</div>
+    <div class="num-glow" aria-hidden="true"></div>
+    <img class="num-drone" src="assets/img/v2/drone-hero-700.webp" alt="" aria-hidden="true" width="700" height="467" loading="lazy">
+    <div class="num-slides">
+      <article class="num-slide is-active" data-step="0">
+        <div class="num-big" style="--c:var(--orange)">2.7<span>×</span></div>
+        <div class="num-txt"><h2 data-i18n="num.1t">Revenue.</h2><p data-i18n="num.1d">compared with the previous year: the owner's own figure after the season.</p></div>
+      </article>
+      <article class="num-slide" data-step="1">
+        <div class="num-big" style="--c:var(--sky)">3.2<span>×</span></div>
+        <div class="num-txt"><h2 data-i18n="num.2t">Delivery orders.</h2><p data-i18n="num.2d">more delivery receipts. People ordered just to watch the drone arrive.</p></div>
+      </article>
+      <article class="num-slide" data-step="2">
+        <div class="num-big" style="--c:var(--gold)">1<small data-i18n="num.3u">call</small></div>
+        <div class="num-txt"><h2 data-i18n="num.3t">One phone call.</h2><p data-i18n="num.3d">lowers the order on a line. A gutted push-button phone became the remote trigger.</p></div>
+      </article>
+      <article class="num-slide" data-step="3">
+        <div class="num-big" style="--c:var(--green)">0</div>
+        <div class="num-txt"><h2 data-i18n="num.4t">Lines of code.</h2><p data-i18n="num.4d">Pure hardware hacking: soldering, relays and a lot of trial and error.</p></div>
+      </article>
+    </div>
+    <div class="num-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- ======================= 4. FILM ======================= -->
+<section class="film dark" id="film" aria-labelledby="filmTitle">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <p class="eyebrow" data-i18n="film.eyebrow">The film · 3:23</p>
+      <h2 id="filmTitle" class="h-xl" data-i18n="film.title">The whole story in three minutes.</h2>
+      <p class="lead" data-i18n="film.lead">Astra, our robot host, walks you through the idea, the hardware, the phone-call hack and the results.</p>
+    </div>
+  </div>
+  <div class="film-frame" id="filmFrame">
+    <video controls preload="none" playsinline poster="assets/video/poster.jpg" width="1920" height="1080">
+      <source src="assets/video/skydrop-explainer.mp4" type="video/mp4">
+      <track kind="captions" src="assets/video/skydrop-explainer.en.vtt" srclang="en" label="English">
+      <a href="assets/video/skydrop-explainer.mp4" data-i18n="film.fallback">Download the film (MP4)</a>
+    </video>
+  </div>
+  <div class="container">
+    <div class="film-meta reveal">
+      <span class="tag"><i style="--c:var(--sky)"></i><span data-i18n="film.t1">English voice-over</span></span>
+      <span class="tag"><i style="--c:var(--green)"></i><span data-i18n="film.t2">English subtitles (burned in)</span></span>
+      <a class="tag" href="assets/video/skydrop-explainer.en.srt" download><i style="--c:var(--gold)"></i><span data-i18n="film.t3">Subtitles .srt</span></a>
     </div>
   </div>
 </section>
 
-<!-- ================= ENGINEERING DETAILS ================= -->
-<section id="details">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="det.eyebrow">Engineering details</span>
-      <h2 data-i18n="det.title">Parts, decisions &amp; trade-offs</h2>
+<!-- ======================= 5. STORY (horizontal) ======================= -->
+<section class="story paper" id="story" aria-labelledby="storyTitle">
+  <div class="story-pin">
+    <div class="story-head">
+      <p class="eyebrow" data-i18n="story.eyebrow">Build log · 9 chapters</p>
+      <h2 id="storyTitle" class="h-xl" data-i18n="story.title">How it happened.</h2>
+      <p class="story-hint" aria-hidden="true"><span data-i18n="story.hint">Keep scrolling</span> →</p>
     </div>
-    <div class="tabs reveal" role="tablist" aria-label="Engineering details">
-      <button type="button" role="tab" aria-selected="true" aria-controls="p-bom" id="t-bom" data-i18n="tab.bom">Bill of materials</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="p-dec" id="t-dec" tabindex="-1" data-i18n="tab.dec">Design decisions</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="p-safe" id="t-safe" tabindex="-1" data-i18n="tab.safe">Safety &amp; a mature look back</button>
+    <div class="story-track" id="storyTrack">
+      <article class="chap">
+        <div class="chap-n">01</div><p class="chap-k" data-i18n="c1.k">The starting point</p>
+        <h3 data-i18n="c1.t">A summer job with nothing to deliver</h3>
+        <p data-i18n-html="c1.p">As a teenager I was deep into drones. One summer I worked as a delivery runner for a small shop that also ran a little restaurant. The catch: <strong>almost nobody ordered delivery</strong>. A few sushi sets and burgers, all small and light.</p>
+        <div class="chap-art art-quiet" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </article>
+      <article class="chap">
+        <div class="chap-n">02</div><p class="chap-k" data-i18n="c2.k">The spark</p>
+        <h3 data-i18n="c2.t">Light orders + a drone = ?</h3>
+        <p data-i18n-html="c2.p">I owned a DJI Phantom. The orders were light, and a drone can lift light things. <strong>What if the food simply flew to the customer?</strong></p>
+        <figure class="chap-photo"><img src="assets/img/v2/01-my-phantom-kit.webp" alt="My DJI Phantom with its remote, battery and spare propellers" data-i18n-alt="alt.kit" width="1290" height="1140"><figcaption data-i18n="cap.kit">My own Phantom kit, where it all began.</figcaption></figure>
+      </article>
+      <article class="chap">
+        <div class="chap-n">03</div><p class="chap-k" data-i18n="c3.k">Hardware · step 1</p>
+        <h3 data-i18n="c3.t">A release hook</h3>
+        <p data-i18n-html="c3.p">I ordered a <strong>payload release kit</strong> online: carbon plate, servo hook and fasteners that clamp to the landing gear. A button on the remote opens the hook. That solves letting go, but not putting the box down gently.</p>
+        <figure class="chap-photo"><img src="assets/img/v2/03-drop-system-kit.webp" alt="Contents of the payload release kit" data-i18n-alt="alt.dropkit" width="780" height="640"><figcaption data-i18n="cap.dropkit">The release kit: servo hook, carbon plate, lines.</figcaption></figure>
+      </article>
+      <article class="chap">
+        <div class="chap-n">04</div><p class="chap-k" data-i18n="c4.k">Hardware · step 2</p>
+        <h3 data-i18n="c4.t">More power, no errors</h3>
+        <p data-i18n-html="c4.p">Payload means more current. I sourced a <strong>high-current, high-capacity battery</strong> and <strong>re-soldered the original BMS board onto it</strong>, so the drone still recognised its smart battery and the flight controller never complained.</p>
+        <div class="chap-art art-batt" aria-hidden="true"><div class="cell"></div><div class="bms"></div><div class="ok">✓</div></div>
+      </article>
+      <article class="chap">
+        <div class="chap-n">05</div><p class="chap-k" data-i18n="c5.k">The real challenge</p>
+        <h3 data-i18n="c5.t">Dropping a burger isn't delivery.</h3>
+        <p data-i18n-html="c5.p">The box had to be <strong>lowered on a line</strong> and released only on the ground. That meant a winch and a remote trigger, with <strong>no spare RC channel</strong> and <strong>no microcontroller experience</strong>.</p>
+        <div class="chap-art art-vs" aria-hidden="true"><div class="vs-l"><b>✕</b></div><div class="vs-r"><b>✓</b></div></div>
+      </article>
+      <article class="chap chap-accent">
+        <div class="chap-n">06</div><p class="chap-k" data-i18n="c6.k">The hack</p>
+        <h3 data-i18n="c6.t">A phone call as a remote control</h3>
+        <p data-i18n-html="c6.p">I gutted an old push-button phone, <strong>replaced its vibration motor with a relay</strong> and whitelisted only my number. Calling it switched a stronger motor that unwound the line. <a href="#hack">See the schematic ↓</a></p>
+        <div class="chap-art art-phone" aria-hidden="true"><div class="ph"><i></i></div><div class="waves"><i></i><i></i><i></i></div></div>
+      </article>
+      <article class="chap">
+        <div class="chap-n">07</div><p class="chap-k" data-i18n="c7.k">Packaging</p>
+        <h3 data-i18n="c7.t">Grandma's thread</h3>
+        <p data-i18n-html="c7.p">Every order was boxed and wrapped tightly with the <strong>thin, strong threads my grandmother gave me</strong>. Light, nearly free, and nothing shifted in flight.</p>
+        <div class="chap-art art-box" aria-hidden="true"><div class="bx"></div></div>
+      </article>
+      <article class="chap">
+        <div class="chap-n">08</div><p class="chap-k" data-i18n="c8.k">Operations</p>
+        <h3 data-i18n="c8.t">Going live</h3>
+        <p data-i18n-html="c8.p">Pack, fly, call, release, return. People came outside to watch and film, then told their friends. The drone did more marketing than any flyer. <a href="#delivery">The routine ↓</a></p>
+        <div class="chap-art art-route" aria-hidden="true"><svg viewBox="0 0 260 120"><path d="M14 100 C 80 10, 170 10, 246 70" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 8"/><circle cx="14" cy="100" r="8" fill="#ff7a1a"/><rect x="236" y="62" width="20" height="18" rx="3" fill="#ff7a1a"/></svg></div>
+      </article>
+      <article class="chap chap-dark">
+        <div class="chap-n">09</div><p class="chap-k" data-i18n="c9.k">Outcome</p>
+        <h3 data-i18n="c9.t">The till doesn't lie</h3>
+        <p data-i18n-html="c9.p">After the season the owner counted the till: <strong>2.7× revenue</strong> and about <strong>3.2× delivery receipts</strong> compared with the previous year.</p>
+        <div class="chap-big">2.7×</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 6. THE HACK (sticky schematic) ======================= -->
+<section class="hack dark" id="hack" aria-labelledby="hackTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-i18n="hack.eyebrow">The hack · schematic</p>
+      <h2 id="hackTitle" class="h-xl" data-i18n="hack.title">A phone call that lowers dinner.</h2>
+    </div>
+    <div class="hack-grid">
+      <ol class="hack-steps" id="hackSteps">
+        <li data-part="1" class="on"><span class="hs-n">1</span><div><h3 data-i18n="h1.t">Strip the phone</h3><p data-i18n="h1.d">Screen and speaker out. Only the board, the battery and the SIM stay.</p></div></li>
+        <li data-part="2"><span class="hs-n">2</span><div><h3 data-i18n="h2.t">Vibration motor → relay</h3><p data-i18n="h2.d">The tiny vibration motor is desoldered and a relay coil goes onto its pads.</p></div></li>
+        <li data-part="3"><span class="hs-n">3</span><div><h3 data-i18n="h3.t">Whitelist one number</h3><p data-i18n="h3.d">Every caller is blocked except my own phone, so there are no accidental triggers.</p></div></li>
+        <li data-part="4"><span class="hs-n">4</span><div><h3 data-i18n="h4.t">Call → relay closes</h3><p data-i18n="h4.d">The voltage that used to buzz the motor now energises the coil and the contact closes.</p></div></li>
+        <li data-part="5"><span class="hs-n">5</span><div><h3 data-i18n="h5.t">Winch lowers the box</h3><p data-i18n="h5.d">The relay switches battery power to a stronger motor. The spool turns and the box descends.</p></div></li>
+      </ol>
+      <div class="hack-diagram" id="hackDiagram" data-part="5" role="img" aria-label="Schematic: phone vibration pads drive a relay that switches the winch motor" data-i18n-aria="hack.aria">
+        <svg viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="16" width="608" height="488" rx="26" fill="none" stroke="rgba(255,255,255,.12)" stroke-dasharray="6 8"/>
+          <text x="40" y="52" class="sv-lbl" data-i18n="d.onboard">ON BOARD THE DRONE</text>
+          <g class="p p1">
+            <rect x="52" y="120" width="120" height="220" rx="22" class="sv-box"/>
+            <rect x="70" y="140" width="84" height="66" rx="8" class="sv-screen"/>
+            <g class="sv-keys"><rect x="72" y="222" width="20" height="14" rx="4"/><rect x="102" y="222" width="20" height="14" rx="4"/><rect x="132" y="222" width="20" height="14" rx="4"/><rect x="72" y="246" width="20" height="14" rx="4"/><rect x="102" y="246" width="20" height="14" rx="4"/><rect x="132" y="246" width="20" height="14" rx="4"/><rect x="72" y="270" width="20" height="14" rx="4"/><rect x="102" y="270" width="20" height="14" rx="4"/><rect x="132" y="270" width="20" height="14" rx="4"/></g>
+            <text x="112" y="372" text-anchor="middle" class="sv-t" data-i18n="d.phone2">Push-button phone</text>
+          </g>
+          <g class="p p3 sv-whitelist"><rect x="40" y="396" width="150" height="40" rx="20"/><text x="115" y="421" text-anchor="middle" data-i18n="d.wl">only my number</text></g>
+          <g class="p p4 sv-ring"><path d="M188 140 a40 40 0 0 1 0 60"/><path d="M204 124 a62 62 0 0 1 0 92"/></g>
+          <path class="p p2 sv-wire" d="M172 280 H250 V250 H300"/>
+          <text x="214" y="304" class="sv-t sm p p2" data-i18n="d.pads">vibro pads</text>
+          <g class="p p2">
+            <rect x="300" y="200" width="130" height="110" rx="16" class="sv-box gold"/>
+            <text x="365" y="190" text-anchor="middle" class="sv-t gold" data-i18n="d.relay">Relay</text>
+            <path d="M325 220 q12 8 0 16 q12 8 0 16 q12 8 0 16 q12 8 0 16" class="sv-coil"/>
+            <circle cx="372" cy="285" r="5" class="sv-dot"/><circle cx="412" cy="262" r="5" class="sv-dot"/>
+            <path class="sv-contact" d="M372 285 L410 250"/>
+          </g>
+          <g class="p p5">
+            <rect x="470" y="86" width="120" height="56" rx="12" class="sv-batt"/>
+            <text x="530" y="121" text-anchor="middle" class="sv-t dark">BATT</text>
+            <path class="sv-wire pw" d="M530 142 V170 H412 V257"/>
+            <path class="sv-wire pw" d="M372 290 V382 H460"/>
+            <rect x="460" y="350" width="110" height="64" rx="14" class="sv-box"/>
+            <text x="515" y="388" text-anchor="middle" class="sv-t sm" data-i18n="d.motor">Winch motor</text>
+            <path class="sv-line" d="M570 382 H596 V440"/>
+            <rect class="sv-parcel" x="580" y="440" width="32" height="26" rx="4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 7. DELIVERY (big word list) ======================= -->
+<section class="delivery ink" id="delivery" aria-labelledby="delTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-i18n="del.eyebrow">A delivery, step by step</p>
+      <h2 id="delTitle" class="h-xl" data-i18n="del.title">Four moves. Every time.</h2>
+    </div>
+    <ul class="words" id="words">
+      <li class="word" data-art="pack"><span class="w-n">01</span><span class="w-big" data-i18n="w1">Pack</span><span class="w-d" data-i18n="w1d">Box the order, wrap it tight with thread and clip it to the line under the hook.</span><span class="w-arrow" aria-hidden="true">→</span></li>
+      <li class="word" data-art="fly"><span class="w-n">02</span><span class="w-big" data-i18n="w2">Fly</span><span class="w-d" data-i18n="w2d">Fly to the customer's address and hover at a safe height above a clear spot.</span><span class="w-arrow" aria-hidden="true">→</span></li>
+      <li class="word" data-art="call"><span class="w-n">03</span><span class="w-big" data-i18n="w3">Call</span><span class="w-d" data-i18n="w3d">Call the onboard phone. Relay → winch, and the box descends on its line.</span><span class="w-arrow" aria-hidden="true">→</span></li>
+      <li class="word" data-art="release"><span class="w-n">04</span><span class="w-big" data-i18n="w4">Release</span><span class="w-d" data-i18n="w4d">Box on the ground → press the RC button → the hook opens → fly home.</span><span class="w-arrow" aria-hidden="true">→</span></li>
+    </ul>
+  </div>
+  <div class="word-art" id="wordArt" aria-hidden="true">
+    <svg class="wa wa-pack" viewBox="0 0 200 150"><rect x="40" y="40" width="120" height="90" rx="10" fill="#d9a46c"/><g stroke="#fff" stroke-width="3"><path d="M64 40l-8 90M90 40l-4 90M114 40l4 90M140 40l8 90M40 82h120M40 98h120"/></g><path d="M100 10v30" stroke="#fff" stroke-width="3"/><circle cx="100" cy="40" r="6" fill="#ff7a1a"/></svg>
+    <svg class="wa wa-fly" viewBox="0 0 200 150"><path d="M30 55h140" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="72" y="48" width="56" height="26" rx="12" fill="#fff"/><ellipse cx="40" cy="44" rx="26" ry="4" fill="#cfe3ff" opacity=".8"/><ellipse cx="160" cy="44" rx="26" ry="4" fill="#cfe3ff" opacity=".8"/><path d="M100 74v32" stroke="#fff" stroke-width="2.5"/><rect x="86" y="106" width="28" height="22" rx="4" fill="#d9a46c"/><path d="M10 140 q90 -30 180 0" stroke="#ff7a1a" stroke-width="3" fill="none" stroke-dasharray="5 7"/></svg>
+    <svg class="wa wa-call" viewBox="0 0 200 150"><rect x="70" y="20" width="60" height="110" rx="12" fill="#2b3240" stroke="#fff" stroke-opacity=".3"/><rect x="80" y="32" width="40" height="30" rx="5" fill="#5adb8f"/><g fill="#9aa4b4"><rect x="80" y="72" width="10" height="8" rx="2"/><rect x="95" y="72" width="10" height="8" rx="2"/><rect x="110" y="72" width="10" height="8" rx="2"/><rect x="80" y="86" width="10" height="8" rx="2"/><rect x="95" y="86" width="10" height="8" rx="2"/><rect x="110" y="86" width="10" height="8" rx="2"/></g><g stroke="#5adb8f" stroke-width="4" fill="none" stroke-linecap="round"><path d="M142 40a26 26 0 0 1 0 40"/><path d="M154 28a44 44 0 0 1 0 64"/></g></svg>
+    <svg class="wa wa-release" viewBox="0 0 200 150"><path d="M60 20h80" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M100 20v40" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M92 60l8 8 8-8" stroke="#ff7a1a" stroke-width="4" fill="none"/><rect x="70" y="100" width="60" height="40" rx="6" fill="#d9a46c"/><path d="M20 140h160" stroke="#5adb8f" stroke-width="4"/><circle cx="160" cy="96" r="16" fill="#5adb8f"/><path d="M152 96l6 6 10-12" stroke="#07080b" stroke-width="4" fill="none"/></svg>
+  </div>
+</section>
+
+<!-- ======================= 8. BUILD / ENGINEERING ======================= -->
+<section class="build paper" id="build" aria-labelledby="buildTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-i18n="build.eyebrow">Engineering</p>
+      <h2 id="buildTitle" class="h-xl" data-i18n="build.title">What I worked with.</h2>
+      <p class="lead" data-i18n="build.lead">My actual kit, three subsystems (power, release and lowering) and the trade-offs behind every decision.</p>
+    </div>
+    <div class="kit reveal">
+      <img src="assets/img/v2/kit-cutout.webp" alt="My DJI Phantom kit: drone, remote controller, battery, charger and spare propellers" data-i18n-alt="alt.kitcut" loading="lazy" width="1200" height="1094">
+      <span class="hot" style="--x:24%;--y:20%"><b>1</b><em data-i18n="hot.1">DJI Phantom: the carrier</em></span>
+      <span class="hot" style="--x:14%;--y:70%"><b>2</b><em data-i18n="hot.2">Remote: flight + release button</em></span>
+      <span class="hot" style="--x:47%;--y:40%"><b>3</b><em data-i18n="hot.3">Battery: upgraded, BMS kept</em></span>
+      <span class="hot" style="--x:80%;--y:62%"><b>4</b><em data-i18n="hot.4">Spare props: always needed</em></span>
     </div>
 
-    <div class="panel reveal" id="p-bom" role="tabpanel" aria-labelledby="t-bom">
+    <div class="tabs reveal" role="tablist" aria-label="Engineering details" data-i18n-aria="tab.aria">
+      <button role="tab" type="button" aria-selected="true" aria-controls="p-bom" id="t-bom" data-i18n="tab.bom">Bill of materials</button>
+      <button role="tab" type="button" aria-selected="false" aria-controls="p-dec" id="t-dec" tabindex="-1" data-i18n="tab.dec">Design decisions</button>
+      <button role="tab" type="button" aria-selected="false" aria-controls="p-safe" id="t-safe" tabindex="-1" data-i18n="tab.safe">Safety, looking back</button>
+    </div>
+    <div class="panel" id="p-bom" role="tabpanel" aria-labelledby="t-bom">
       <div class="table-wrap"><table>
         <thead><tr><th scope="col" data-i18n="bom.h1">Component</th><th scope="col" data-i18n="bom.h2">Role</th><th scope="col" data-i18n="bom.h3">Notes</th></tr></thead>
         <tbody>
@@ -311,7 +343,6 @@
         </tbody>
       </table></div>
     </div>
-
     <div class="panel" id="p-dec" role="tabpanel" aria-labelledby="t-dec" hidden>
       <div class="table-wrap"><table>
         <thead><tr><th scope="col" data-i18n="dec.h1">Decision</th><th scope="col" data-i18n="dec.h2">Why</th><th scope="col" data-i18n="dec.h3">Trade-off</th></tr></thead>
@@ -324,11 +355,10 @@
         </tbody>
       </table></div>
     </div>
-
     <div class="panel" id="p-safe" role="tabpanel" aria-labelledby="t-safe" hidden>
       <div class="safety">
-        <article class="g-card"><h3 data-i18n="safe.t1">What it was</h3><p data-i18n="safe.d1">A teenage prototype, built with curiosity, limited tools and a lot of trial and error. It worked, and it taught me more than any textbook.</p></article>
-        <article class="g-card" style="--c:var(--green)"><h3 data-i18n="safe.t2">What I'd do as an engineer today</h3>
+        <article class="card"><h3 data-i18n="safe.t1">What it was</h3><p data-i18n="safe.d1">A teenage prototype, built with curiosity, limited tools and a lot of trial and error. It worked, and it taught me more than any textbook.</p></article>
+        <article class="card"><h3 data-i18n="safe.t2">What I'd do as an engineer today</h3>
           <ul>
             <li data-i18n="safe.l1">Payload and endurance tests with a defined weight margin.</li>
             <li data-i18n="safe.l2">A failsafe: a line cutter and auto-release if the line goes slack or snags.</li>
@@ -340,105 +370,110 @@
   </div>
 </section>
 
-<!-- ================= RESULTS ================= -->
-<section id="results">
+<!-- ======================= 9. RESULTS ======================= -->
+<section class="results paper" id="results" aria-labelledby="resTitle">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="res.eyebrow">Results</span>
-      <h2 data-i18n="res.title">One season. Measurable impact.</h2>
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-i18n="res.eyebrow">Results</p>
+      <h2 id="resTitle" class="h-xl" data-i18n="res.title">One season. Measurable impact.</h2>
       <p class="lead" data-i18n="res.lead">Figures as reported by the owner after the season, compared with the previous year.</p>
     </div>
-    <div class="results">
-      <div class="r-card reveal" style="--c:var(--orange)">
-        <span class="big">+170%</span><h3 data-i18n="res.rev">Revenue</h3><div class="sub" data-i18n="res.sub">previous year → drone season</div>
-        <div class="bars" data-bars><div class="bar"><span class="val">1.0×</span><div class="fill" data-h="37"></div></div><div class="bar after"><span class="val">2.7×</span><div class="fill" data-h="100"></div></div></div>
-        <div class="bar-labels"><span data-i18n="res.before">previous year</span><span data-i18n="res.after">with SkyDrop</span></div>
+    <div class="res-grid">
+      <div class="res reveal" style="--c:var(--orange)">
+        <div class="res-top"><h3 data-i18n="res.rev">Revenue</h3><span class="res-pct">+170%</span></div>
+        <div class="res-bars"><div class="rb"><i data-h="37"></i><b data-i18n="res.v0">1.0×</b><span data-i18n="res.before">previous year</span></div><div class="rb hi"><i data-h="100"></i><b data-i18n="res.v1">2.7×</b><span data-i18n="res.after">with SkyDrop</span></div></div>
       </div>
-      <div class="r-card reveal" style="--c:var(--sky)">
-        <span class="big">+220%</span><h3 data-i18n="res.ord">Delivery orders</h3><div class="sub" data-i18n="res.sub2">number of delivery receipts</div>
-        <div class="bars" data-bars><div class="bar"><span class="val">1.0×</span><div class="fill" data-h="31"></div></div><div class="bar after"><span class="val">≈3.2×</span><div class="fill" data-h="100"></div></div></div>
-        <div class="bar-labels"><span data-i18n="res.before">previous year</span><span data-i18n="res.after">with SkyDrop</span></div>
+      <div class="res reveal" style="--c:var(--sky)">
+        <div class="res-top"><h3 data-i18n="res.ord">Delivery orders</h3><span class="res-pct">+220%</span></div>
+        <div class="res-bars"><div class="rb"><i data-h="31"></i><b data-i18n="res.v0">1.0×</b><span data-i18n="res.before">previous year</span></div><div class="rb hi"><i data-h="100"></i><b data-i18n="res.v2">≈3.2×</b><span data-i18n="res.after">with SkyDrop</span></div></div>
       </div>
     </div>
-    <blockquote class="quote reveal"><span data-i18n="res.quote">“People ordered just to watch the drone arrive.”</span><small data-i18n="res.qsrc">What happened on the street, every single delivery.</small></blockquote>
+    <blockquote class="quote reveal"><p data-i18n="res.quote">“People ordered just to watch the drone arrive.”</p><footer data-i18n="res.qsrc">What happened on the street, every single delivery.</footer></blockquote>
   </div>
 </section>
 
-<!-- ================= SKILLS / TAKEAWAYS ================= -->
-<section id="skills">
+<!-- ======================= 10. TAKEAWAYS ======================= -->
+<section class="take dark" id="skills" aria-labelledby="takeTitle">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span data-i18n="s1">Systems thinking</span><i>✦</i><span data-i18n="s2">Hardware hacking</span><i>✦</i><span data-i18n="s3">Soldering &amp; electronics</span><i>✦</i><span data-i18n="s4">Li-ion packs &amp; BMS</span><i>✦</i><span data-i18n="s5">Rapid prototyping</span><i>✦</i><span data-i18n="s6">Problem solving</span><i>✦</i><span data-i18n="s7">Product thinking</span><i>✦</i><span data-i18n="s8">Business impact</span><i>✦</i><span data-i18n="s1">Systems thinking</span><i>✦</i><span data-i18n="s2">Hardware hacking</span><i>✦</i><span data-i18n="s3">Soldering &amp; electronics</span><i>✦</i><span data-i18n="s4">Li-ion packs &amp; BMS</span><i>✦</i><span data-i18n="s5">Rapid prototyping</span><i>✦</i><span data-i18n="s6">Problem solving</span><i>✦</i><span data-i18n="s7">Product thinking</span><i>✦</i><span data-i18n="s8">Business impact</span><i>✦</i>
+    </div>
+  </div>
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="sk.eyebrow">Takeaways</span>
-      <h2 data-i18n="sk.title">What this project shows</h2>
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-i18n="sk.eyebrow">Takeaways</p>
+      <h2 id="takeTitle" class="h-xl" data-i18n="sk.title">What this project shows.</h2>
       <p class="lead" data-i18n="sk.lead">Long before I had the vocabulary for it, this was product engineering: find a real problem, ship the simplest working system, measure the impact.</p>
     </div>
-    <div class="skills reveal">
-      <span class="skill" style="--c:var(--sky)"><i></i><span data-i18n="s1">Systems thinking</span></span>
-      <span class="skill" style="--c:var(--orange)"><i></i><span data-i18n="s2">Hardware hacking &amp; reverse engineering</span></span>
-      <span class="skill" style="--c:var(--gold)"><i></i><span data-i18n="s3">Soldering &amp; electronics</span></span>
-      <span class="skill" style="--c:var(--green)"><i></i><span data-i18n="s4">Li-ion packs &amp; BMS</span></span>
-      <span class="skill" style="--c:var(--sky)"><i></i><span data-i18n="s5">Rapid prototyping</span></span>
-      <span class="skill" style="--c:var(--orange)"><i></i><span data-i18n="s6">Problem solving under constraints</span></span>
-      <span class="skill" style="--c:var(--gold)"><i></i><span data-i18n="s7">Product &amp; customer thinking</span></span>
-      <span class="skill" style="--c:var(--green)"><i></i><span data-i18n="s8">Measurable business impact</span></span>
-    </div>
-    <div class="two-col">
-      <article class="g-card reveal" style="--c:var(--orange)"><h3 data-i18n="sk.c1">Principles I still use</h3>
-        <ul class="roadmap" style="margin-top:16px">
-          <li><span class="chk">1</span><span data-i18n-html="pr1"><b>Start from the user.</b> The goal was never “a drone”, it was more orders for the restaurant.</span></li>
-          <li><span class="chk">2</span><span data-i18n-html="pr2"><b>Use what you have.</b> An old phone beat a perfect solution I couldn't build yet.</span></li>
-          <li><span class="chk">3</span><span data-i18n-html="pr3"><b>Respect interfaces.</b> Change the internals, keep the handshake (the BMS).</span></li>
-          <li><span class="chk">4</span><span data-i18n-html="pr4"><b>Measure.</b> 2.7× and 3.2× are what made it a success, not the cool factor.</span></li>
-        </ul></article>
-      <article class="g-card reveal" style="--c:var(--green)"><h3 data-i18n="sk.c2">SkyDrop v2: if I built it today</h3>
-        <ul class="roadmap" style="margin-top:16px">
-          <li><span class="chk">✓</span><span data-i18n-html="v1"><b>ESP32 + LTE/GSM module</b> instead of the gutted phone, with authenticated commands.</span></li>
-          <li><span class="chk">✓</span><span data-i18n-html="v2"><b>GPS waypoint missions</b> and automatic return-to-home.</span></li>
-          <li><span class="chk">✓</span><span data-i18n-html="v3"><b>Load cell + slack detection</b> for automatic release on touchdown.</span></li>
-          <li><span class="chk">✓</span><span data-i18n-html="v4"><b>Telemetry &amp; order tracking</b> with a live link sent to the customer.</span></li>
-          <li><span class="chk">✓</span><span data-i18n-html="v5"><b>Full regulatory compliance</b> and a documented safety case.</span></li>
+    <ul class="sr-only">
+      <li data-i18n="s1b">Systems thinking</li><li data-i18n="s2b">Hardware hacking &amp; reverse engineering</li><li data-i18n="s3b">Soldering &amp; electronics</li><li data-i18n="s4b">Li-ion packs &amp; BMS</li><li data-i18n="s5b">Rapid prototyping</li><li data-i18n="s6b">Problem solving under constraints</li><li data-i18n="s7b">Product &amp; customer thinking</li><li data-i18n="s8b">Measurable business impact</li>
+    </ul>
+    <div class="take-grid">
+      <article class="card glass reveal"><h3 data-i18n="sk.c1">Principles I still use</h3>
+        <ol class="plist">
+          <li data-i18n-html="pr1"><b>Start from the user.</b> The goal was never “a drone”, it was more orders for the restaurant.</li>
+          <li data-i18n-html="pr2"><b>Use what you have.</b> An old phone beat a perfect solution I couldn't build yet.</li>
+          <li data-i18n-html="pr3"><b>Respect interfaces.</b> Change the internals, keep the handshake (the BMS).</li>
+          <li data-i18n-html="pr4"><b>Measure.</b> 2.7× and 3.2× are what made it a success, not the cool factor.</li>
+        </ol></article>
+      <article class="card glass reveal"><h3 data-i18n="sk.c2">SkyDrop v2: if I built it today</h3>
+        <ul class="plist check">
+          <li data-i18n-html="v1"><b>ESP32 + LTE/GSM module</b> instead of the gutted phone, with authenticated commands.</li>
+          <li data-i18n-html="v2"><b>GPS waypoint missions</b> and automatic return-to-home.</li>
+          <li data-i18n-html="v3"><b>Load cell + slack detection</b> for automatic release on touchdown.</li>
+          <li data-i18n-html="v4"><b>Telemetry &amp; order tracking</b> with a live link sent to the customer.</li>
+          <li data-i18n-html="v5"><b>Full regulatory compliance</b> and a documented safety case.</li>
         </ul></article>
     </div>
   </div>
 </section>
 
-<!-- ================= GALLERY ================= -->
-<section id="gallery">
+<!-- ======================= 11. GALLERY ======================= -->
+<section class="gallery ink" id="gallery" aria-labelledby="galTitle">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="gal.eyebrow">Gallery</span>
-      <h2 data-i18n="gal.title">The hardware</h2>
-      <p class="lead" data-i18n="gal.lead">Click any photo to enlarge it, and use ← → to browse.</p>
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-i18n="gal.eyebrow">Gallery</p>
+      <h2 id="galTitle" class="h-xl" data-i18n="gal.title">The hardware.</h2>
+      <p class="lead" data-i18n="gal.lead">Drag or scroll sideways. Click a photo to enlarge it and use ← → to browse.</p>
     </div>
-    <div class="gallery reveal" id="galleryGrid">
-      <button type="button" class="g1" data-lb="0"><img src="assets/img/01-my-phantom-kit.jpg" alt="My DJI Phantom with its remote controller, battery and spare propellers" data-i18n-alt="alt.kit" loading="lazy"><span class="cap"><span data-i18n="g.1">My Phantom kit</span><small data-i18n="g.1s">The drone that started it all</small></span></button>
-      <button type="button" class="g2" data-lb="1"><img src="assets/img/02-payload-in-flight.jpg" alt="Quadcopter carrying a red case on a release hook" data-i18n-alt="alt.hero" loading="lazy"><span class="cap"><span data-i18n="g.2">Payload in flight</span><small data-i18n="g.2s">Reference: the release concept</small></span></button>
-      <button type="button" class="g3" data-lb="2"><img src="assets/img/03-drop-system-kit.jpg" alt="Contents of the payload release kit" data-i18n-alt="alt.dropkit" loading="lazy"><span class="cap"><span data-i18n="g.3">Release kit</span><small data-i18n="g.3s">Thrower, carbon plate, lines</small></span></button>
-      <button type="button" class="g4" data-lb="3"><img src="assets/img/04-drop-system-mounted.jpg" alt="Phantom with the release system mounted under the gimbal" data-i18n-alt="alt.mounted" loading="lazy"><span class="cap"><span data-i18n="g.4">Mounted</span><small data-i18n="g.4s">Release system under the Phantom</small></span></button>
-      <button type="button" class="g5" data-lb="4"><img src="assets/img/05-phantom-closeup.jpg" alt="Close-up of a DJI Phantom and its camera gimbal" data-i18n-alt="alt.close" loading="lazy"><span class="cap"><span data-i18n="g.5">The airframe</span><small data-i18n="g.5s">DJI Phantom, close up</small></span></button>
-      <button type="button" class="g6" data-lb="5"><img src="assets/img/06-phantom-studio.jpg" alt="DJI Phantom hovering against a black background" data-i18n-alt="alt.studio" loading="lazy"><span class="cap"><span data-i18n="g.6">Ready to fly</span><small data-i18n="g.6s">Stable GPS hover platform</small></span></button>
-    </div>
+  </div>
+  <div class="g-rail" id="galleryGrid" tabindex="0" role="region" aria-label="Photo gallery" data-i18n-aria="gal.aria">
+    <button type="button" class="g-item" data-lb="0"><img src="assets/img/v2/01-my-phantom-kit.webp" alt="My DJI Phantom with its remote, battery and spare propellers" data-i18n-alt="alt.kit" loading="lazy" width="1290" height="1140"><span class="cap"><span data-i18n="g.1">My Phantom kit</span><small data-i18n="g.1s">My own photo · the drone that started it all</small></span></button>
+    <button type="button" class="g-item" data-lb="1"><img src="assets/img/v2/03-drop-system-kit.webp" alt="Contents of the payload release kit" data-i18n-alt="alt.dropkit" loading="lazy" width="780" height="640"><span class="cap"><span data-i18n="g.3">Release kit</span><small data-i18n="g.3s">The kit I ordered · product photo</small></span></button>
+    <button type="button" class="g-item" data-lb="2"><img src="assets/img/v2/04-drop-system-mounted.webp" alt="Phantom with the release system mounted under the gimbal" data-i18n-alt="alt.mounted" loading="lazy" width="620" height="540"><span class="cap"><span data-i18n="g.4">Mounted</span><small data-i18n="g.4s">How the kit sits under a Phantom · product photo</small></span></button>
+    <button type="button" class="g-item" data-lb="3"><img src="assets/img/v2/02-payload-in-flight.webp" alt="Quadcopter carrying a red case on a release hook" data-i18n-alt="alt.hero" loading="lazy" width="960" height="860"><span class="cap"><span data-i18n="g.2">Payload in flight</span><small data-i18n="g.2s">Reference photo of the release concept</small></span></button>
+    <button type="button" class="g-item" data-lb="4"><img src="assets/img/v2/05-phantom-closeup.webp" alt="Close-up of a DJI Phantom 3 and its camera gimbal" data-i18n-alt="alt.close" loading="lazy" width="1230" height="643"><span class="cap"><span data-i18n="g.5">The airframe</span><small data-i18n="g.5s">DJI Phantom 3 · reference photo</small></span></button>
+    <button type="button" class="g-item" data-lb="5"><img src="assets/img/v2/06-phantom-studio.webp" alt="DJI Phantom hovering against a black background" data-i18n-alt="alt.studio" loading="lazy" width="1070" height="600"><span class="cap"><span data-i18n="g.6">Ready to fly</span><small data-i18n="g.6s">Stable GPS hover platform · reference photo</small></span></button>
   </div>
 </section>
 </main>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+<footer class="foot ink">
+  <div class="container foot-top">
+    <div>
+      <p class="eyebrow" data-i18n="foot.eyebrow">SkyDrop · case study</p>
+      <p class="foot-line" data-i18n="foot.line">A hobby, a summer job and an idea that took off.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/tyr2604-cyber/skydrop-drone-delivery" target="_blank" rel="noopener" data-i18n="foot.repo">Source on GitHub</a>
+      <a href="#film" data-i18n="foot.film">Watch the film</a>
+      <a href="https://github.com/tyr2604-cyber/skydrop-drone-delivery/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </div>
+  </div>
+  <div class="foot-word" aria-hidden="true">SKYDROP</div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" data-i18n-aria="lb.aria">
   <button type="button" class="lb-btn lb-close" data-i18n-aria="lb.close" aria-label="Close">✕</button>
   <button type="button" class="lb-btn lb-prev" data-i18n-aria="lb.prev" aria-label="Previous">‹</button>
   <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><figcaption></figcaption></figure>
   <button type="button" class="lb-btn lb-next" data-i18n-aria="lb.next" aria-label="Next">›</button>
 </div>
 
-<button type="button" class="to-top" id="toTop" aria-label="Back to top" data-i18n-aria="totop">↑</button>
-
-<footer>
-  <div class="container">
-    <div><strong>SkyDrop</strong> · <span data-i18n="foot.t">A DIY drone delivery case study.</span></div>
-    <div><a href="https://github.com/tyr2604-cyber/skydrop-drone-delivery" target="_blank" rel="noopener" data-i18n="foot.repo">Source on GitHub</a> · <a href="https://github.com/tyr2604-cyber/skydrop-drone-delivery/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a></div>
-  </div>
-</footer>
-
-<script src="assets/js/i18n.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

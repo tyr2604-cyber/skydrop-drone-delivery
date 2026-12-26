@@ -46,7 +46,11 @@ jobs:
           import re, os, sys
           html = open("site/index.html", encoding="utf8").read()
           refs = set(re.findall(r'(?:src|href)="((?!https?:|mailto:|#|data:)[^"]+)"', html))
+          for m in re.findall(r'srcset="([^"]+)"', html):
+              refs |= {part.strip().split(" ")[0] for part in m.split(",")}
           missing = [r for r in refs if not os.path.exists(os.path.join("site", r.split("?")[0]))]
+          css = open("site/assets/css/style.css", encoding="utf8").read()
+          missing += [u for u in re.findall(r'url\("?(\.\./[^")]+)"?\)', css) if not os.path.exists(os.path.normpath(os.path.join("site/assets/css", u)))]
           ids = set(re.findall(r'id="([^"]+)"', html))
           anchors = set(re.findall(r'href="#([^"]+)"', html))
           bad = sorted(a for a in anchors if a not in ids)
