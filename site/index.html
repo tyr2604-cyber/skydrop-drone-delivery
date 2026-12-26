@@ -18,7 +18,11 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/v2/drone-hero.webp" as="image" type="image/webp">
+  <link rel="preload" as="image" type="image/webp" href="assets/img/v2/drone-hero.webp" imagesrcset="assets/img/v2/drone-hero-700.webp 700w, assets/img/v2/drone-hero.webp 1400w" imagesizes="(max-width: 700px) 86vw, 560px" fetchpriority="high">
+  <link rel="modulepreload" href="assets/js/main.js">
+  <link rel="modulepreload" href="assets/js/locales/de.js">
+  <link rel="modulepreload" href="assets/js/modules/i18n.js">
+  <link rel="modulepreload" href="assets/js/modules/scenes.js">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -56,7 +60,7 @@
     </ul>
   </nav>
   <div class="nav-right">
-    <a class="btn btn-sm btn-glass" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span data-i18n="nav.film">Watch the film</span></a>
+    <a class="btn btn-sm btn-glass" href="#film" data-film-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span data-i18n="nav.film">Watch the film</span></a>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
@@ -67,23 +71,23 @@
 <section class="hero" id="top" aria-labelledby="heroTitle">
   <div class="hero-sky" aria-hidden="true"></div>
   <div class="hero-sun" aria-hidden="true"></div>
-  <img class="cloud cloud-back" src="assets/img/v2/clouds-back.webp" alt="" aria-hidden="true" width="2400" height="700">
+  <picture><source media="(max-width: 860px)" srcset="assets/img/v2/clouds-back-1200.webp" type="image/webp"><img class="cloud cloud-back" src="assets/img/v2/clouds-back.webp" alt="" aria-hidden="true" width="2400" height="700" decoding="async"></picture>
   <div class="hero-word" aria-hidden="true">SKYDROP</div>
-  <img class="cloud cloud-mid" src="assets/img/v2/clouds-mid.webp" alt="" aria-hidden="true" width="2400" height="640">
+  <picture><source media="(max-width: 860px)" srcset="assets/img/v2/clouds-mid-1200.webp" type="image/webp"><img class="cloud cloud-mid" src="assets/img/v2/clouds-mid.webp" alt="" aria-hidden="true" width="2400" height="640" decoding="async"></picture>
 
   <div class="hero-copy">
     <p class="eyebrow light" data-i18n="hero.eyebrow">Case study · Hardware prototyping</p>
     <h1 id="heroTitle" class="hero-title"><span class="line"><span data-i18n="hero.t1">Delivered</span></span> <span class="line"><span data-i18n="hero.t2">from the sky.</span></span></h1>
     <p class="hero-lead" data-i18n-html="hero.lead">As a teenager I turned a DJI Phantom, a gutted push-button phone and a spool of my grandmother's thread into a <strong>real drone delivery service</strong>. One season later the restaurant's revenue was <strong>2.7×</strong>.</p>
     <div class="cta">
-      <a class="btn btn-light" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span data-i18n="hero.cta1">Watch the 3-min film</span></a>
+      <a class="btn btn-light" href="#film" data-film-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span data-i18n="hero.cta1">Watch the 3-min film</span></a>
       <a class="btn btn-glass" href="#story"><span data-i18n="hero.cta2">Read the story</span><span aria-hidden="true">↓</span></a>
     </div>
   </div>
 
   <div class="drone-rig" id="droneRig" aria-hidden="true">
     <div class="rig-in">
-    <img class="drone-img" src="assets/img/v2/drone-hero.webp" srcset="assets/img/v2/drone-hero-700.webp 700w, assets/img/v2/drone-hero.webp 1400w" sizes="(max-width: 700px) 86vw, 560px" alt="" width="1400" height="935" fetchpriority="high">
+    <img decoding="async" class="drone-img" src="assets/img/v2/drone-hero.webp" srcset="assets/img/v2/drone-hero-700.webp 700w, assets/img/v2/drone-hero.webp 1400w" sizes="(max-width: 700px) 86vw, 560px" alt="" width="1400" height="935" fetchpriority="high">
     <div class="tether" id="tether"></div>
     <div class="parcel" id="parcel">
       <svg viewBox="0 0 120 100" aria-hidden="true">
@@ -98,7 +102,7 @@
     </div>
   </div>
 
-  <img class="cloud cloud-front" src="assets/img/v2/clouds-front.webp" alt="" aria-hidden="true" width="2400" height="760">
+  <picture><source media="(max-width: 860px)" srcset="assets/img/v2/clouds-front-1200.webp" type="image/webp"><img class="cloud cloud-front" src="assets/img/v2/clouds-front.webp" alt="" aria-hidden="true" width="2400" height="760" decoding="async"></picture>
   <div class="hero-scroll" aria-hidden="true"><span data-i18n="hero.scroll">Scroll</span><i></i></div>
 </section>
 
@@ -118,7 +122,7 @@
   <div class="num-stage">
     <div class="num-bgword" aria-hidden="true">SKYDROP</div>
     <div class="num-glow" aria-hidden="true"></div>
-    <img class="num-drone" src="assets/img/v2/drone-hero-700.webp" alt="" aria-hidden="true" width="700" height="467" loading="lazy">
+    <img decoding="async" class="num-drone" src="assets/img/v2/drone-hero-700.webp" alt="" aria-hidden="true" width="700" height="467" loading="lazy">
     <div class="num-slides">
       <article class="num-slide is-active" data-step="0">
         <div class="num-big" style="--c:var(--orange)">2.7<span>×</span></div>
@@ -147,11 +151,11 @@
     <div class="sec-head center reveal">
       <p class="eyebrow" data-i18n="film.eyebrow">The film · 3:23</p>
       <h2 id="filmTitle" class="h-xl" data-i18n="film.title">The whole story in three minutes.</h2>
-      <p class="lead" data-i18n="film.lead">Astra, our robot host, walks you through the idea, the hardware, the phone-call hack and the results.</p>
+      <p class="lead" data-i18n="film.lead">Jarvis, our robot host, walks you through the idea, the hardware, the phone-call hack and the results.</p>
     </div>
   </div>
   <div class="film-frame" id="filmFrame">
-    <video controls preload="none" playsinline poster="assets/video/poster.jpg" width="1920" height="1080">
+    <video controls preload="none" playsinline poster="assets/video/poster.webp" width="1920" height="1080">
       <source src="assets/video/skydrop-explainer.mp4" type="video/mp4">
       <track kind="captions" src="assets/video/skydrop-explainer.en.vtt" srclang="en" label="English">
       <a href="assets/video/skydrop-explainer.mp4" data-i18n="film.fallback">Download the film (MP4)</a>
@@ -185,13 +189,13 @@
         <div class="chap-n">02</div><p class="chap-k" data-i18n="c2.k">The spark</p>
         <h3 data-i18n="c2.t">Light orders + a drone = ?</h3>
         <p data-i18n-html="c2.p">I owned a DJI Phantom. The orders were light, and a drone can lift light things. <strong>What if the food simply flew to the customer?</strong></p>
-        <figure class="chap-photo"><img src="assets/img/v2/01-my-phantom-kit.webp" alt="My DJI Phantom with its remote, battery and spare propellers" data-i18n-alt="alt.kit" width="1290" height="1140"><figcaption data-i18n="cap.kit">My own Phantom kit, where it all began.</figcaption></figure>
+        <figure class="chap-photo"><img decoding="async" src="assets/img/v2/01-my-phantom-kit.webp" alt="My DJI Phantom with its remote, battery and spare propellers" data-i18n-alt="alt.kit" loading="lazy" width="1290" height="1140"><figcaption data-i18n="cap.kit">My own Phantom kit, where it all began.</figcaption></figure>
       </article>
       <article class="chap">
         <div class="chap-n">03</div><p class="chap-k" data-i18n="c3.k">Hardware · step 1</p>
         <h3 data-i18n="c3.t">A release hook</h3>
         <p data-i18n-html="c3.p">I ordered a <strong>payload release kit</strong> online: carbon plate, servo hook and fasteners that clamp to the landing gear. A button on the remote opens the hook. That solves letting go, but not putting the box down gently.</p>
-        <figure class="chap-photo"><img src="assets/img/v2/03-drop-system-kit.webp" alt="Contents of the payload release kit" data-i18n-alt="alt.dropkit" width="780" height="640"><figcaption data-i18n="cap.dropkit">The release kit: servo hook, carbon plate, lines.</figcaption></figure>
+        <figure class="chap-photo"><img decoding="async" src="assets/img/v2/03-drop-system-kit.webp" alt="Contents of the payload release kit" data-i18n-alt="alt.dropkit" loading="lazy" width="780" height="640"><figcaption data-i18n="cap.dropkit">The release kit: servo hook, carbon plate, lines.</figcaption></figure>
       </article>
       <article class="chap">
         <div class="chap-n">04</div><p class="chap-k" data-i18n="c4.k">Hardware · step 2</p>
@@ -316,7 +320,7 @@
       <p class="lead" data-i18n="build.lead">My actual kit, three subsystems (power, release and lowering) and the trade-offs behind every decision.</p>
     </div>
     <div class="kit reveal">
-      <img src="assets/img/v2/kit-cutout.webp" alt="My DJI Phantom kit: drone, remote controller, battery, charger and spare propellers" data-i18n-alt="alt.kitcut" loading="lazy" width="1200" height="1094">
+      <img decoding="async" src="assets/img/v2/kit-cutout.webp" alt="My DJI Phantom kit: drone, remote controller, battery, charger and spare propellers" data-i18n-alt="alt.kitcut" loading="lazy" width="1200" height="1094">
       <span class="hot" style="--x:24%;--y:20%"><b>1</b><em data-i18n="hot.1">DJI Phantom: the carrier</em></span>
       <span class="hot" style="--x:14%;--y:70%"><b>2</b><em data-i18n="hot.2">Remote: flight + release button</em></span>
       <span class="hot" style="--x:47%;--y:40%"><b>3</b><em data-i18n="hot.3">Battery: upgraded, BMS kept</em></span>
@@ -438,12 +442,12 @@
     </div>
   </div>
   <div class="g-rail" id="galleryGrid" tabindex="0" role="region" aria-label="Photo gallery" data-i18n-aria="gal.aria">
-    <button type="button" class="g-item" data-lb="0"><img src="assets/img/v2/01-my-phantom-kit.webp" alt="My DJI Phantom with its remote, battery and spare propellers" data-i18n-alt="alt.kit" loading="lazy" width="1290" height="1140"><span class="cap"><span data-i18n="g.1">My Phantom kit</span><small data-i18n="g.1s">My own photo · the drone that started it all</small></span></button>
-    <button type="button" class="g-item" data-lb="1"><img src="assets/img/v2/03-drop-system-kit.webp" alt="Contents of the payload release kit" data-i18n-alt="alt.dropkit" loading="lazy" width="780" height="640"><span class="cap"><span data-i18n="g.3">Release kit</span><small data-i18n="g.3s">The kit I ordered · product photo</small></span></button>
-    <button type="button" class="g-item" data-lb="2"><img src="assets/img/v2/04-drop-system-mounted.webp" alt="Phantom with the release system mounted under the gimbal" data-i18n-alt="alt.mounted" loading="lazy" width="620" height="540"><span class="cap"><span data-i18n="g.4">Mounted</span><small data-i18n="g.4s">How the kit sits under a Phantom · product photo</small></span></button>
-    <button type="button" class="g-item" data-lb="3"><img src="assets/img/v2/02-payload-in-flight.webp" alt="Quadcopter carrying a red case on a release hook" data-i18n-alt="alt.hero" loading="lazy" width="960" height="860"><span class="cap"><span data-i18n="g.2">Payload in flight</span><small data-i18n="g.2s">Reference photo of the release concept</small></span></button>
-    <button type="button" class="g-item" data-lb="4"><img src="assets/img/v2/05-phantom-closeup.webp" alt="Close-up of a DJI Phantom 3 and its camera gimbal" data-i18n-alt="alt.close" loading="lazy" width="1230" height="643"><span class="cap"><span data-i18n="g.5">The airframe</span><small data-i18n="g.5s">DJI Phantom 3 · reference photo</small></span></button>
-    <button type="button" class="g-item" data-lb="5"><img src="assets/img/v2/06-phantom-studio.webp" alt="DJI Phantom hovering against a black background" data-i18n-alt="alt.studio" loading="lazy" width="1070" height="600"><span class="cap"><span data-i18n="g.6">Ready to fly</span><small data-i18n="g.6s">Stable GPS hover platform · reference photo</small></span></button>
+    <button type="button" class="g-item" data-lb="0"><img decoding="async" src="assets/img/v2/01-my-phantom-kit.webp" alt="My DJI Phantom with its remote, battery and spare propellers" data-i18n-alt="alt.kit" loading="lazy" width="1290" height="1140"><span class="cap"><span data-i18n="g.1">My Phantom kit</span><small data-i18n="g.1s">My own photo · the drone that started it all</small></span></button>
+    <button type="button" class="g-item" data-lb="1"><img decoding="async" src="assets/img/v2/03-drop-system-kit.webp" alt="Contents of the payload release kit" data-i18n-alt="alt.dropkit" loading="lazy" width="780" height="640"><span class="cap"><span data-i18n="g.3">Release kit</span><small data-i18n="g.3s">The kit I ordered · product photo</small></span></button>
+    <button type="button" class="g-item" data-lb="2"><img decoding="async" src="assets/img/v2/04-drop-system-mounted.webp" alt="Phantom with the release system mounted under the gimbal" data-i18n-alt="alt.mounted" loading="lazy" width="620" height="540"><span class="cap"><span data-i18n="g.4">Mounted</span><small data-i18n="g.4s">How the kit sits under a Phantom · product photo</small></span></button>
+    <button type="button" class="g-item" data-lb="3"><img decoding="async" src="assets/img/v2/02-payload-in-flight.webp" alt="Quadcopter carrying a red case on a release hook" data-i18n-alt="alt.hero" loading="lazy" width="960" height="860"><span class="cap"><span data-i18n="g.2">Payload in flight</span><small data-i18n="g.2s">Reference photo of the release concept</small></span></button>
+    <button type="button" class="g-item" data-lb="4"><img decoding="async" src="assets/img/v2/05-phantom-closeup.webp" alt="Close-up of a DJI Phantom 3 and its camera gimbal" data-i18n-alt="alt.close" loading="lazy" width="1230" height="643"><span class="cap"><span data-i18n="g.5">The airframe</span><small data-i18n="g.5s">DJI Phantom 3 · reference photo</small></span></button>
+    <button type="button" class="g-item" data-lb="5"><img decoding="async" src="assets/img/v2/06-phantom-studio.webp" alt="DJI Phantom hovering against a black background" data-i18n-alt="alt.studio" loading="lazy" width="1070" height="600"><span class="cap"><span data-i18n="g.6">Ready to fly</span><small data-i18n="g.6s">Stable GPS hover platform · reference photo</small></span></button>
   </div>
 </section>
 </main>
@@ -456,7 +460,7 @@
     </div>
     <div class="foot-links">
       <a href="https://github.com/tyr2604-cyber/skydrop-drone-delivery" target="_blank" rel="noopener" data-i18n="foot.repo">Source on GitHub</a>
-      <a href="#film" data-i18n="foot.film">Watch the film</a>
+      <a href="#film" data-film-open data-i18n="foot.film">Watch the film</a>
       <a href="https://github.com/tyr2604-cyber/skydrop-drone-delivery/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
     </div>
   </div>
@@ -466,14 +470,26 @@
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" data-i18n-aria="lb.aria">
   <button type="button" class="lb-btn lb-close" data-i18n-aria="lb.close" aria-label="Close">✕</button>
   <button type="button" class="lb-btn lb-prev" data-i18n-aria="lb.prev" aria-label="Previous">‹</button>
-  <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><figcaption></figcaption></figure>
+  <figure><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><figcaption></figcaption></figure>
   <button type="button" class="lb-btn lb-next" data-i18n-aria="lb.next" aria-label="Next">›</button>
 </div>
 
+<!-- Film player: every "Watch the film" button opens it centered on any screen -->
+<dialog class="film-modal" id="filmModal" aria-labelledby="filmModalTitle">
+  <h2 class="sr-only" id="filmModalTitle" data-i18n="film.dialog">SkyDrop film</h2>
+  <button type="button" class="film-close" aria-label="Close the film" data-i18n-aria="film.close">✕</button>
+  <div class="film-modal-frame">
+    <video controls preload="none" playsinline poster="assets/video/poster.webp" width="1920" height="1080">
+      <source src="assets/video/skydrop-explainer.mp4" type="video/mp4">
+      <track kind="captions" src="assets/video/skydrop-explainer.en.vtt" srclang="en" label="English">
+    </video>
+  </div>
+</dialog>
+
+<!-- Self-hosted libraries (classic, deferred) run before the app module, in document order -->
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/i18n.js" defer></script>
-<script src="assets/js/main.js" defer></script>
+<script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

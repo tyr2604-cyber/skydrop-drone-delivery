@@ -1,232 +1,232 @@
 1
-00:00:00,500 --> 00:00:01,821
-Hi, I'm Astra.
+00:00:00,500 --> 00:00:01,242
+Hi!
 
 2
-00:00:01,951 --> 00:00:04,398
+00:00:01,372 --> 00:00:03,819
 Today I want to tell you a true story.
 
 3
-00:00:04,528 --> 00:00:08,478
+00:00:03,949 --> 00:00:07,900
 How a teenager with a hobby drone, an old push-button phone,
 
 4
-00:00:08,478 --> 00:00:11,572
+00:00:07,900 --> 00:00:10,994
 and a spool of his grandmother's thread tripled
 
 5
-00:00:11,572 --> 00:00:15,048
+00:00:10,994 --> 00:00:14,470
 the delivery business of a tiny local restaurant.
 
 6
-00:00:16,198 --> 00:00:18,338
+00:00:15,620 --> 00:00:17,760
 It all started with a summer job.
 
 7
-00:00:18,468 --> 00:00:22,202
+00:00:17,890 --> 00:00:21,624
 A small shop and restaurant hired him to deliver orders.
 
 8
-00:00:22,332 --> 00:00:25,522
+00:00:21,754 --> 00:00:24,944
 The problem? Hardly anyone ordered delivery.
 
 9
-00:00:25,652 --> 00:00:31,036
+00:00:25,074 --> 00:00:30,458
 A few sushi sets, a few burgers. Small, light orders, and long, quiet hours.
 
 10
-00:00:32,186 --> 00:00:36,566
+00:00:31,608 --> 00:00:35,987
 He was already obsessed with drones, and he owned a DJI Phantom.
 
 11
-00:00:36,696 --> 00:00:37,858
+00:00:36,117 --> 00:00:37,279
 Then it clicked.
 
 12
-00:00:37,988 --> 00:00:41,587
+00:00:37,409 --> 00:00:41,009
 The orders are light. The drone can lift light things.
 
 13
-00:00:41,718 --> 00:00:44,183
+00:00:41,139 --> 00:00:43,605
 What if the food simply flew to the customer?
 
 14
-00:00:45,333 --> 00:00:49,715
+00:00:44,755 --> 00:00:49,137
 Step one: a payload release system, ordered from an online store.
 
 15
-00:00:49,845 --> 00:00:52,725
+00:00:49,267 --> 00:00:52,147
 It mounts under the Phantom and opens a small hook
 
 16
-00:00:52,725 --> 00:00:55,164
+00:00:52,147 --> 00:00:54,586
 when you press a button on the remote.
 
 17
-00:00:56,314 --> 00:01:01,090
+00:00:55,736 --> 00:01:00,512
 Carrying food means extra weight, so the power system needed an upgrade.
 
 18
-00:01:01,220 --> 00:01:04,361
+00:01:00,642 --> 00:01:03,783
 He bought a high-current, high-capacity battery
 
 19
-00:01:04,361 --> 00:01:07,752
+00:01:03,783 --> 00:01:07,174
 and re-soldered the original BMS board onto it.
 
 20
-00:01:07,882 --> 00:01:11,683
+00:01:07,304 --> 00:01:11,105
 That way the drone still recognised its familiar smart battery,
 
 21
-00:01:11,683 --> 00:01:17,062
+00:01:11,105 --> 00:01:16,483
 and the flight controller never complained about a missing battery management system.
 
 22
-00:01:18,212 --> 00:01:22,683
+00:01:17,633 --> 00:01:22,104
 But dropping a burger from the sky is not a delivery. It's an attack.
 
 23
-00:01:22,813 --> 00:01:25,552
+00:01:22,234 --> 00:01:24,974
 The food had to be lowered gently, on a line.
 
 24
-00:01:25,682 --> 00:01:29,075
+00:01:25,104 --> 00:01:28,496
 He needed a winch, and a way to trigger it remotely.
 
 25
-00:01:29,075 --> 00:01:33,957
+00:01:28,496 --> 00:01:33,378
 With no spare channel on the remote, and no microcontroller experience.
 
 26
-00:01:35,107 --> 00:01:36,858
+00:01:34,528 --> 00:01:36,280
 So he went around the problem.
 
 27
-00:01:36,988 --> 00:01:40,433
+00:01:36,410 --> 00:01:39,854
 He took an old push-button phone, removed the screen
 
 28
-00:01:40,433 --> 00:01:44,458
+00:01:39,854 --> 00:01:43,880
 and the speaker, and desoldered the tiny vibration motor.
 
 29
-00:01:44,588 --> 00:01:46,749
+00:01:44,010 --> 00:01:46,171
 In its place, he soldered a relay,
 
 30
-00:01:46,749 --> 00:01:50,113
+00:01:46,171 --> 00:01:49,535
 and blocked every incoming number except his own.
 
 31
-00:01:50,243 --> 00:01:52,897
+00:01:49,665 --> 00:01:52,319
 Now, when he called that phone, the voltage
 
 32
-00:01:52,897 --> 00:01:56,666
+00:01:52,319 --> 00:01:56,087
 that used to buzz the vibration motor switched the relay.
 
 33
-00:01:56,796 --> 00:02:00,214
+00:01:56,217 --> 00:01:59,636
 And the relay powered a stronger motor that unwound the line.
 
 34
-00:02:00,344 --> 00:02:03,024
+00:01:59,766 --> 00:02:02,446
 A simple phone call became a remote trigger
 
 35
-00:02:03,024 --> 00:02:06,204
+00:02:02,446 --> 00:02:05,626
 that worked wherever there was mobile coverage.
 
 36
-00:02:07,354 --> 00:02:09,061
+00:02:06,776 --> 00:02:08,483
 A delivery looked like this.
 
 37
-00:02:09,191 --> 00:02:11,748
+00:02:08,613 --> 00:02:11,170
 Pack the order in a box, and wrap it tightly
 
 38
-00:02:11,748 --> 00:02:14,729
+00:02:11,170 --> 00:02:14,151
 with the thin threads his grandmother gave him.
 
 39
-00:02:14,859 --> 00:02:16,902
+00:02:14,281 --> 00:02:16,324
 Fly to the customer, and hover.
 
 40
-00:02:17,032 --> 00:02:20,079
+00:02:16,454 --> 00:02:19,501
 Call the phone, and the box descends on its line.
 
 41
-00:02:20,209 --> 00:02:23,516
+00:02:19,631 --> 00:02:22,938
 Once it touches down, press the button on the remote.
 
 42
-00:02:23,516 --> 00:02:26,511
+00:02:22,938 --> 00:02:25,933
 The release opens, and the drone flies home.
 
 43
-00:02:27,661 --> 00:02:32,081
+00:02:27,083 --> 00:02:31,503
 Customers loved it. People ordered just to watch the drone arrive.
 
 44
-00:02:32,211 --> 00:02:35,682
+00:02:31,633 --> 00:02:35,104
 At the end of the season, the owner counted the register.
 
 45
-00:02:35,812 --> 00:02:39,576
+00:02:35,234 --> 00:02:38,998
 Revenue was 2.7× higher than the year before.
 
 46
-00:02:39,706 --> 00:02:43,932
+00:02:39,128 --> 00:02:43,354
 And the number of delivery orders grew about 3.2×.
 
 47
-00:02:45,082 --> 00:02:47,344
+00:02:44,504 --> 00:02:46,766
 So what does this project really show?
 
 48
-00:02:47,474 --> 00:02:49,836
+00:02:46,896 --> 00:02:49,257
 Systems thinking: power, mechanics,
 
 49
-00:02:49,836 --> 00:02:53,661
+00:02:49,257 --> 00:02:53,083
 electronics and customer experience, solved together.
 
 50
-00:02:53,791 --> 00:02:56,309
+00:02:53,213 --> 00:02:55,731
 Creative engineering under constraints:
 
 51
-00:02:56,309 --> 00:03:00,303
+00:02:55,731 --> 00:02:59,725
 using what you have, instead of waiting for perfect tools.
 
 52
-00:03:00,433 --> 00:03:02,422
+00:02:59,855 --> 00:03:01,843
 And measurable business impact.
 
 53
-00:03:02,552 --> 00:03:06,944
+00:03:01,973 --> 00:03:06,365
 Today, he would build it with a microcontroller, GPS waypoints,
 
 54
-00:03:06,944 --> 00:03:11,586
+00:03:06,365 --> 00:03:11,008
 and the proper drone permits. But the core idea stays the same.
 
 55
-00:03:12,736 --> 00:03:14,703
+00:03:12,158 --> 00:03:14,125
 That's the story of SkyDrop.
 
 56
-00:03:14,833 --> 00:03:17,612
+00:03:14,255 --> 00:03:17,034
 Explore the full build log, the diagrams
 
 57
-00:03:17,612 --> 00:03:21,406
+00:03:17,034 --> 00:03:20,827
 and the photos on GitHub, in English and in German.
 
 58
-00:03:21,536 --> 00:03:22,855
+00:03:20,957 --> 00:03:22,277
 Thanks for watching!
 
