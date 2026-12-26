@@ -1,0 +1,128 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:01.821
+Hi, I'm Astra.
+
+00:00:01.951 --> 00:00:04.398
+Today I want to tell you a true story.
+
+00:00:04.528 --> 00:00:15.048
+How a teenager with a hobby drone, an old push-button phone, and a spool of his grandmother's thread tripled the delivery business of a tiny local restaurant.
+
+00:00:16.198 --> 00:00:18.338
+It all started with a summer job.
+
+00:00:18.468 --> 00:00:22.202
+A small shop and restaurant hired him to deliver orders.
+
+00:00:22.332 --> 00:00:25.522
+The problem? Hardly anyone ordered delivery.
+
+00:00:25.652 --> 00:00:31.036
+A few sushi sets, a few burgers. Small, light orders, and long, quiet hours.
+
+00:00:32.186 --> 00:00:36.566
+He was already obsessed with drones, and he owned a DJI Phantom.
+
+00:00:36.696 --> 00:00:37.858
+Then it clicked.
+
+00:00:37.988 --> 00:00:41.587
+The orders are light. The drone can lift light things.
+
+00:00:41.718 --> 00:00:44.183
+What if the food simply flew to the customer?
+
+00:00:45.333 --> 00:00:49.715
+Step one: a payload release system, ordered from an online store.
+
+00:00:49.845 --> 00:00:55.164
+It mounts under the Phantom and opens a small hook when you press a button on the remote.
+
+00:00:56.314 --> 00:01:01.090
+Carrying food means extra weight, so the power system needed an upgrade.
+
+00:01:01.220 --> 00:01:07.752
+He bought a high-current, high-capacity battery and re-soldered the original BMS board onto it.
+
+00:01:07.882 --> 00:01:17.062
+That way the drone still recognised its familiar smart battery, and the flight controller never complained about a missing battery management system.
+
+00:01:18.212 --> 00:01:22.683
+But dropping a burger from the sky is not a delivery. It's an attack.
+
+00:01:22.813 --> 00:01:25.552
+The food had to be lowered gently, on a line.
+
+00:01:25.682 --> 00:01:33.957
+He needed a winch, and a way to trigger it remotely. With no spare channel on the remote, and no microcontroller experience.
+
+00:01:35.107 --> 00:01:36.858
+So he went around the problem.
+
+00:01:36.988 --> 00:01:44.458
+He took an old push-button phone, removed the screen and the speaker, and desoldered the tiny vibration motor.
+
+00:01:44.588 --> 00:01:50.113
+In its place, he soldered a relay, and blocked every incoming number except his own.
+
+00:01:50.243 --> 00:01:56.666
+Now, when he called that phone, the voltage that used to buzz the vibration motor switched the relay.
+
+00:01:56.796 --> 00:02:00.214
+And the relay powered a stronger motor that unwound the line.
+
+00:02:00.344 --> 00:02:06.204
+A simple phone call became a remote trigger that worked wherever there was mobile coverage.
+
+00:02:07.354 --> 00:02:09.061
+A delivery looked like this.
+
+00:02:09.191 --> 00:02:14.729
+Pack the order in a box, and wrap it tightly with the thin threads his grandmother gave him.
+
+00:02:14.859 --> 00:02:16.902
+Fly to the customer, and hover.
+
+00:02:17.032 --> 00:02:20.079
+Call the phone, and the box descends on its line.
+
+00:02:20.209 --> 00:02:26.511
+Once it touches down, press the button on the remote. The release opens, and the drone flies home.
+
+00:02:27.661 --> 00:02:32.081
+Customers loved it. People ordered just to watch the drone arrive.
+
+00:02:32.211 --> 00:02:35.682
+At the end of the season, the owner counted the register.
+
+00:02:35.812 --> 00:02:39.576
+Revenue was 2.7× higher than the year before.
+
+00:02:39.706 --> 00:02:43.932
+And the number of delivery orders grew about 3.2×.
+
+00:02:45.082 --> 00:02:47.344
+So what does this project really show?
+
+00:02:47.474 --> 00:02:53.661
+Systems thinking: power, mechanics, electronics and customer experience, solved together.
+
+00:02:53.791 --> 00:03:00.303
+Creative engineering under constraints: using what you have, instead of waiting for perfect tools.
+
+00:03:00.433 --> 00:03:02.422
+And measurable business impact.
+
+00:03:02.552 --> 00:03:11.586
+Today, he would build it with a microcontroller, GPS waypoints, and the proper drone permits. But the core idea stays the same.
+
+00:03:12.736 --> 00:03:14.703
+That's the story of SkyDrop.
+
+00:03:14.833 --> 00:03:21.406
+Explore the full build log, the diagrams and the photos on GitHub, in English and in German.
+
+00:03:21.536 --> 00:03:22.855
+Thanks for watching!
+
