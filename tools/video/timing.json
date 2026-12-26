@@ -1,0 +1,289 @@
+[
+ {
+  "id": "intro",
+  "visual": "intro",
+  "dur": 15.698041666666667,
+  "subs": [
+   {
+    "start": 0.5,
+    "end": 1.5707083333333334,
+    "text": "Hi, I'm Astra."
+   },
+   {
+    "start": 1.9507083333333335,
+    "end": 4.147666666666667,
+    "text": "Today I want to tell you a true story."
+   },
+   {
+    "start": 4.527666666666667,
+    "end": 14.798041666666666,
+    "text": "How a teenager with a hobby drone, an old push-button phone, and a spool of his grandmother's thread tripled the delivery business of a tiny local restaurant."
+   }
+  ]
+ },
+ {
+  "id": "problem",
+  "visual": "problem",
+  "dur": 15.988041666666666,
+  "subs": [
+   {
+    "start": 0.5,
+    "end": 2.3902916666666667,
+    "text": "It all started with a summer job."
+   },
+   {
+    "start": 2.7702916666666666,
+    "end": 6.25425,
+    "text": "A small shop and restaurant hired him to deliver orders."
+   },
+   {
+    "start": 6.63425,
+    "end": 9.57425,
+    "text": "The problem? Hardly anyone ordered delivery."
+   },
+   {
+    "start": 9.95425,
+    "end": 15.088041666666665,
+    "text": "A few sushi sets, a few burgers. Small, light orders, and long, quiet hours."
+   }
+  ]
+ },
+ {
+  "id": "idea",
+  "visual": "idea",
+  "dur": 13.146875,
+  "subs": [
+   {
+    "start": 0.5,
+    "end": 4.6295,
+    "text": "He was already obsessed with drones, and he owned a DJI Phantom."
+   },
+   {
+    "start": 5.0095,
+    "end": 5.921625,
+    "text": "Then it clicked."
+   },
+   {
+    "start": 6.301625,
+    "end": 9.651416666666666,
+    "text": "The orders are light. The drone can lift light things."
+   },
+   {
+    "start": 10.031416666666665,
+    "end": 12.246875,
+    "text": "What if the food simply flew to the customer?"
+   }
+  ]
+ },
+ {
+  "id": "dropkit",
+  "visual": "dropkit",
+  "dur": 10.981458333333334,
+  "subs": [
+   {
+    "start": 0.5,
+    "end": 4.632125,
+    "text": "Step one: a payload release system, ordered from an online store."
+   },
+   {
+    "start": 5.012125,
+    "end": 10.081458333333334,
+    "text": "It mounts under the Phantom and opens a small hook when you press a button on the remote."
+   }
+  ]
+ },
+ {
+  "id": "battery",
+  "visual": "battery",
+  "dur": 21.897125,
+  "subs": [
+   {
+    "start": 0.5,
+    "end": 5.025333333333333,
+    "text": "Carrying food means extra weight, so the power system needed an upgrade."
+   },
+   {
+    "start": 5.405333333333333,
+    "end": 11.687833333333334,
+    "text": "He bought a high-current, high-capacity battery and re-soldered the original BMS board onto it."
+   },
+   {
+    "start": 12.067833333333333,
+    "end": 20.997124999999997,
+    "text": "That way the drone still recognised its familiar smart battery, and the flight controller never complained about a missing battery management system."
+   }
+  ]
+ },
+ {
+  "id": "challenge",
+  "visual": "challenge",
+  "dur": 16.895083333333332,
+  "subs": [
+   {
+    "start": 0.5,
+    "end": 4.721166666666667,
+    "text": "But dropping a burger from the sky is not a delivery. It's an attack."
+   },
+   {
+    "start": 5.101166666666667,
+    "end": 7.590416666666667,
+    "text": "The food had to be lowered gently, on a line."
+   },
+   {
+    "start": 7.970416666666667,
+    "end": 15.995083333333334,
+    "text": "He needed a winch, and a way to trigger it remotely. With no spare channel on the remote, and no microcontroller experience."
+   }
+  ]
+ },
+ {
+  "id": "hack",
+  "visual": "hack",
+  "dur": 32.24729166666667,
+  "subs": [
+   {
+    "start": 0.5,
+    "end": 2.001708333333333,
+    "text": "So he went around the problem."
+   },
+   {
+    "start": 2.3817083333333335,
+    "end": 9.601541666666668,
+    "text": "He took an old push-button phone, removed the screen and the speaker, and desoldered the tiny vibration motor."
+   },
+   {
+    "start": 9.981541666666667,
+    "end": 15.256291666666666,
+    "text": "In its place, he soldered a relay, and blocked every incoming number except his own."
+   },
+   {
+    "start": 15.636291666666667,
+    "end": 21.808958333333333,
+    "text": "Now, when he called that phone, the voltage that used to buzz the vibration motor switched the relay."
+   },
+   {
+    "start": 22.188958333333332,
+    "end": 25.35770833333333,
+    "text": "And the relay powered a stronger motor that unwound the line."
+   },
+   {
+    "start": 25.73770833333333,
+    "end": 31.347291666666663,
+    "text": "A simple phone call became a remote trigger that worked wherever there was mobile coverage."
+   }
+  ]
+ },
+ {
+  "id": "flow",
+  "visual": "flow",
+  "dur": 20.307041666666667,
+  "subs": [
+   {
+    "start": 0.5,
+    "end": 1.95725,
+    "text": "A delivery looked like this."
+   },
+   {
+    "start": 2.33725,
+    "end": 7.625541666666667,
+    "text": "Pack the order in a box, and wrap it tightly with the thin threads his grandmother gave him."
+   },
+   {
+    "start": 8.005541666666666,
+    "end": 9.798375,
+    "text": "Fly to the customer, and hover."
+   },
+   {
+    "start": 10.178374999999999,
+    "end": 12.975541666666665,
+    "text": "Call the phone, and the box descends on its line."
+   },
+   {
+    "start": 13.355541666666666,
+    "end": 19.407041666666665,
+    "text": "Once it touches down, press the button on the remote. The release opens, and the drone flies home."
+   }
+  ]
+ },
+ {
+  "id": "results",
+  "visual": "results",
+  "dur": 17.4215,
+  "subs": [
+   {
+    "start": 0.5,
+    "end": 4.670333333333334,
+    "text": "Customers loved it. People ordered just to watch the drone arrive."
+   },
+   {
+    "start": 5.050333333333334,
+    "end": 8.270875,
+    "text": "At the end of the season, the owner counted the register."
+   },
+   {
+    "start": 8.650875,
+    "end": 12.164833333333332,
+    "text": "Revenue was two point seven times higher than the year before."
+   },
+   {
+    "start": 12.544833333333333,
+    "end": 16.5215,
+    "text": "And the number of delivery orders grew about three point two times."
+   }
+  ]
+ },
+ {
+  "id": "lessons",
+  "visual": "lessons",
+  "dur": 27.653375,
+  "subs": [
+   {
+    "start": 0.5,
+    "end": 2.5119166666666666,
+    "text": "So what does this project really show?"
+   },
+   {
+    "start": 2.8919166666666665,
+    "end": 8.82875,
+    "text": "Systems thinking: power, mechanics, electronics and customer experience, solved together."
+   },
+   {
+    "start": 9.20875,
+    "end": 15.470583333333334,
+    "text": "Creative engineering under constraints: using what you have, instead of waiting for perfect tools."
+   },
+   {
+    "start": 15.850583333333333,
+    "end": 17.58908333333333,
+    "text": "And measurable business impact."
+   },
+   {
+    "start": 17.969083333333334,
+    "end": 26.753375,
+    "text": "Today, he would build it with a microcontroller, GPS waypoints, and the proper drone permits. But the core idea stays the same."
+   }
+  ]
+ },
+ {
+  "id": "outro",
+  "visual": "outro",
+  "dur": 11.269083333333333,
+  "subs": [
+   {
+    "start": 0.5,
+    "end": 2.2172916666666667,
+    "text": "That's the story of SkyDrop."
+   },
+   {
+    "start": 2.5972916666666666,
+    "end": 8.919708333333332,
+    "text": "Explore the full build log, the diagrams and the photos on GitHub, in English and in German."
+   },
+   {
+    "start": 9.299708333333333,
+    "end": 10.369083333333332,
+    "text": "Thanks for watching!"
+   }
+  ]
+ }
+]
