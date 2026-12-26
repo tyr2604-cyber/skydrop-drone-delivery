@@ -189,27 +189,34 @@ Das war ein Teenager-Prototyp. Als Ingenieur würde ich heute Nutzlast- und Ausd
 
 ```text
 skydrop-drone-delivery/
-├── site/                     # GitHub-Pages-Website (statisch, ohne Build-Schritt und Abhängigkeiten)
+├── site/                     # GitHub-Pages-Website (statisch, ohne Build-Schritt)
 │   ├── index.html            # einseitige Fallstudie, standardmäßig auf Englisch
 │   └── assets/
-│       ├── css/style.css     # Designsystem (Tokens, responsiv, reduzierte Bewegung)
+│       ├── css/style.css     # Designsystem: Tokens, Sektionen, responsiv, reduzierte Bewegung
+│       ├── js/main.js        # Scroll-Szenen, Sprachumschalter, Schaltplan, Galerie, Lightbox
 │       ├── js/i18n.js        # deutsches Wörterbuch (Englisch steht im HTML)
-│       ├── js/main.js        # Sprachumschalter, Navigation, Tabs, Diagramme, Lightbox
+│       ├── vendor/           # GSAP + ScrollTrigger + Lenis (selbst gehostet)
 │       ├── fonts/            # selbst gehostete Inter (OFL), keine Drittanbieter-Anfragen
-│       ├── img/              # zugeschnittene und bereinigte Projektfotos
+│       ├── img/v2/           # Freisteller von Drohne & Set, Wolkenebenen, WebP-Fotos
 │       └── video/            # Erklärfilm (MP4), Vorschaubild, Untertitel (.srt/.vtt)
 ├── tools/video/              # reproduzierbare Film-Pipeline
 │   ├── script.json           # Sprechertext, Szene für Szene
-│   ├── tts.py                # Kokoro-TTS → Audio pro Satz + exakte Untertitel-Timings
+│   ├── tts.py                # Kokoro-TTS → Audio pro Satz + exakte Timings
 │   ├── timing.json           # erzeugte Timings (Single Source of Truth)
-│   └── render.py             # cairo-Renderer: Astra-Avatar + animierte Szenen → ffmpeg
+│   ├── render.py             # cairo-Renderer: Astra-Avatar + animierte Szenen → ffmpeg
+│   └── assets/               # im Film verwendete Fotos
 ├── docs/
+│   ├── audit-v2.md           # Prüfung von v1 und alles, was in v2 behoben wurde
 │   ├── video-storyboard.md   # millisekundengenaue Shotlist
 │   └── video-production.md   # wie der Film produziert wird
-├── .github/workflows/        # CI (HTML-Validierung + Linkprüfung) und Pages-Deployment
+├── .github/workflows/        # CI (HTML, JS, i18n, Links) + Pages-Deployment
 ├── CHANGELOG.md
 └── LICENSE
 ```
+
+## Design
+
+Die Website ist wie eine Produkt-Launch-Seite aufgebaut: ein **Himmel-Hero**, in dem die Drohne beim Scrollen aus den Wolken steigt und ihr Paket absenkt, ein riesiger **Schriftzug mit Bildfüllung**, fixierte **Kennzahlen** (2,7× · 3,2× · 1 Anruf · 0 Zeilen Code), ein **horizontales Bautagebuch**, ein **mitlaufender Schaltplan**, der Schritt für Schritt aufleuchtet, die **Lieferroutine** in riesigen Wörtern und ein großer Footer-Schriftzug. Sanftes Scrollen mit GSAP ScrollTrigger und Lenis, alles selbst gehostet; `prefers-reduced-motion` wird respektiert. Auch ohne JavaScript bleibt alles lesbar. Die Prüfung von v1 → v2 steht in [`docs/audit-v2.md`](docs/audit-v2.md).
 
 ## Wie der Film entstand
 
