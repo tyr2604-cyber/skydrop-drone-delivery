@@ -8,15 +8,17 @@
 
 *Ein Hardware-Hack aus meiner Jugend: eine DJI Phantom, ein neu angelötetes BMS und eine per Anruf ausgelöste Winde machten aus dem ungenutzten Lieferservice eines kleinen Restaurants einen Erfolg.*
 
-[![Website](https://img.shields.io/badge/website-öffnen-ff8f33?style=for-the-badge)](https://tyr2604-cyber.github.io/skydrop-drone-delivery/?lang=de)
-[![Film](https://img.shields.io/badge/film-3%3A23-54c2f7?style=for-the-badge)](https://tyr2604-cyber.github.io/skydrop-drone-delivery/?lang=de#film)
-[![Sprachen](https://img.shields.io/badge/sprachen-EN%20%7C%20DE-5adb8f?style=for-the-badge)](https://tyr2604-cyber.github.io/skydrop-drone-delivery/?lang=de)
+**Erstellt von [tyr2604](https://github.com/tyr2604-cyber)**
+
+[![Website](https://img.shields.io/badge/website-öffnen-ff8f33?style=for-the-badge)](https://tyr2604-cyber.github.io/skydrop-drone-delivery/de/)
+[![Film](https://img.shields.io/badge/film-3%3A23-54c2f7?style=for-the-badge)](https://tyr2604-cyber.github.io/skydrop-drone-delivery/de/#film)
+[![Sprachen](https://img.shields.io/badge/sprachen-EN%20%7C%20DE-5adb8f?style=for-the-badge)](https://tyr2604-cyber.github.io/skydrop-drone-delivery/de/)
 
 [![CI](https://github.com/tyr2604-cyber/skydrop-drone-delivery/actions/workflows/ci.yml/badge.svg)](https://github.com/tyr2604-cyber/skydrop-drone-delivery/actions/workflows/ci.yml)
 [![Deploy](https://github.com/tyr2604-cyber/skydrop-drone-delivery/actions/workflows/pages.yml/badge.svg)](https://github.com/tyr2604-cyber/skydrop-drone-delivery/actions/workflows/pages.yml)
 [![Lizenz: MIT](https://img.shields.io/badge/lizenz-MIT-blue.svg)](LICENSE)
 
-<a href="https://tyr2604-cyber.github.io/skydrop-drone-delivery/?lang=de#film"><img src="site/assets/video/poster.jpg" alt="SkyDrop-Erklärfilm: zum Ansehen klicken" width="860"></a>
+<a href="https://tyr2604-cyber.github.io/skydrop-drone-delivery/de/#film"><img src="site/assets/video/poster.jpg" alt="SkyDrop-Erklärfilm: zum Ansehen klicken" width="860"></a>
 
 <sub>▶ Bild anklicken für den 3-Minuten-Film (englische Sprecherstimme und Untertitel), moderiert von Roboter Jarvis.</sub>
 
@@ -44,6 +46,7 @@
 - [Aufbau des Repositorys](#aufbau-des-repositorys)
 - [Wie der Film entstand](#wie-der-film-entstand)
 - [Website lokal starten](#website-lokal-starten)
+- [Autor](#autor)
 
 ---
 
@@ -67,7 +70,7 @@
 
 **09 · Die Kasse lügt nicht.** Nach der Saison meldete der Inhaber im Vergleich zum Vorjahr den **2,7-fachen Umsatz** und **ca. 3,2-mal so viele Lieferbelege**.
 
-> 📖 Das komplette illustrierte Bautagebuch (9 Kapitel, Diagramme, Galerie) gibt es auf der **[Website](https://tyr2604-cyber.github.io/skydrop-drone-delivery/?lang=de#story)**.
+> 📖 Das komplette illustrierte Bautagebuch (9 Kapitel, Diagramme, Galerie) gibt es auf der **[Website](https://tyr2604-cyber.github.io/skydrop-drone-delivery/de/#story)**.
 
 ---
 
@@ -150,7 +153,7 @@ sequenceDiagram
 
 ### Sicherheit: ein reifer Rückblick
 
-Das war ein Teenager-Prototyp. Als Ingenieur würde ich heute Nutzlast- und Ausdauertests mit definierter Gewichtsreserve, einen Failsafe-Leinenschneider mit automatischem Ausklinken, Geofencing, Checklisten vor dem Flug und Flugprotokolle ergänzen. Vor allem würde ich strikt im Rahmen der Drohnenvorschriften fliegen (in der EU: EASA-Kategorien, Betreiberregistrierung und die erforderlichen Genehmigungen).
+Das war ein Teenager-Prototyp. Heute würde ich Nutzlast- und Ausdauertests mit definierter Gewichtsreserve, einen Failsafe-Leinenschneider mit automatischem Ausklinken, Geofencing, Checklisten vor dem Flug und Flugprotokolle ergänzen. Vor allem würde ich strikt im Rahmen der Drohnenvorschriften fliegen (in der EU: EASA-Kategorien, Betreiberregistrierung und die erforderlichen Genehmigungen).
 
 ---
 
@@ -191,6 +194,8 @@ Das war ein Teenager-Prototyp. Als Ingenieur würde ich heute Nutzlast- und Ausd
 skydrop-drone-delivery/
 ├── site/                     # GitHub-Pages-Website (statisch, ohne Build-Schritt)
 │   ├── index.html            # einseitige Fallstudie, standardmäßig auf Englisch
+│   ├── de/index.html         # kurzer deutscher Link mit eigener deutscher Vorschau
+│   ├── 404.html              # Weg zurück bei vertippten Links
 │   └── assets/
 │       ├── css/style.css     # Designsystem: Tokens, Sektionen, responsiv, reduzierte Bewegung
 │       ├── js/main.js        # ES-Modul-Einstieg: verbindet die Funktionen
@@ -199,6 +204,7 @@ skydrop-drone-delivery/
 │       ├── vendor/           # GSAP + ScrollTrigger + Lenis (selbst gehostet)
 │       ├── fonts/            # selbst gehostete Inter (OFL), keine Drittanbieter-Anfragen
 │       ├── img/v2/           # Freisteller von Drohne & Set, Wolkenebenen, WebP-Fotos
+│       ├── social/, icons/   # Karten für die Link-Vorschau (EN/DE) und App-Icons, generiert
 │       └── video/            # Erklärfilm (MP4), Vorschaubild, Untertitel (.srt/.vtt)
 ├── tools/video/              # reproduzierbare Film-Pipeline
 │   ├── script.json           # Sprechertext, Szene für Szene
@@ -206,7 +212,8 @@ skydrop-drone-delivery/
 │   ├── timing.json           # erzeugte Timings (Single Source of Truth)
 │   ├── render.py             # cairo-Renderer: Jarvis-Avatar + animierte Szenen → ffmpeg
 │   └── assets/               # im Film verwendete Fotos
-├── scripts/                  # check-i18n, check-links, Entwicklungsserver ohne Abhängigkeiten
+├── tools/social/card.html    # Entwurf der Karte für die Link-Vorschau
+├── scripts/                  # Prüfungen (i18n, Links, Vorschau), build-social, Entwicklungsserver ohne Abhängigkeiten
 ├── tests/                    # Playwright-End-to-End-Tests (Desktop + Mobil)
 ├── docs/
 │   ├── architecture.md       # Module, Performance, Qualitätsprüfungen
@@ -245,12 +252,16 @@ Zum Ansehen ist keine Installation nötig. Für die Qualitätsprüfungen:
 
 ```bash
 npm ci
-npm test                       # ESLint · Prettier · html-validate · i18n · Links
+npm test                       # ESLint · Prettier · html-validate · i18n · Links · Link-Vorschau
 npx playwright install chromium && npm run test:e2e   # Browser-Tests Desktop + Mobil
 ```
 
 Architektur, Performance-Maßnahmen und alle Prüfungen: [`docs/architecture.md`](docs/architecture.md).
 
+## Autor
+
+SkyDrop wurde von **[tyr2604](https://github.com/tyr2604-cyber)** erdacht, gebaut und geflogen.
+
 ## Lizenz
 
-Code: [MIT](LICENSE). Schriften: Inter, [SIL OFL 1.1](site/assets/fonts/LICENSE.txt). Fotos kommerzieller Produkte dienen nur der Veranschaulichung; Marken (z. B. DJI, Phantom) gehören ihren jeweiligen Inhabern.
+Code: [MIT](LICENSE), © 2026 tyr2604. Schriften: Inter, [SIL OFL 1.1](site/assets/fonts/LICENSE.txt). Fotos kommerzieller Produkte dienen nur der Veranschaulichung; Marken (z. B. DJI, Phantom) gehören ihren jeweiligen Inhabern.

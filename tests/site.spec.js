@@ -52,6 +52,52 @@ test('gallery lightbox opens, browses and closes', async ({ page }) => {
   await expect(page.locator('#lightbox')).not.toHaveClass(/open/);
 });
 
+// The first screen has to work on every device a recruiter might use, in both languages.
+const FIRST_SCREENS = [
+  [1366, 650],
+  [1440, 778],
+  [1920, 950],
+  [390, 664],
+  [360, 640],
+];
+for (const lang of ['en', 'de']) {
+  test(`first screen: copy on clear sky, drone visible below the buttons (${lang})`, async ({ page }) => {
+    for (const [width, height] of FIRST_SCREENS) {
+      await page.setViewportSize({ width, height });
+      await page.goto(`/?lang=${lang}`);
+      await page.waitForTimeout(1800); // hero entrance
+      const buttons = await page.locator('.hero .cta').boundingBox();
+      const drone = await page.locator('.drone-img').boundingBox();
+      const label = `${width}x${height}`;
+      expect(drone.y, `${label}: drone starts below the buttons`).toBeGreaterThan(buttons.y + buttons.height - 4);
+      expect(drone.y, `${label}: drone is on the first screen`).toBeLessThan(height - 30);
+    }
+  });
+}
+
+test('credits the creator in the hero and the footer', async ({ page }) => {
+  await page.goto('/');
+  const credits = page.locator('a[rel~="author"]');
+  await expect(credits).toHaveText(['tyr2604', 'tyr2604']);
+  await expect(credits.first()).toBeVisible();
+  await expect(page).toHaveTitle(/by tyr2604$/);
+});
+
+test('/de/ is a German link: German preview for crawlers, German site for people', async ({ page, request }) => {
+  const preview = await (await request.get('/de/')).text();
+  expect(preview).toContain('property="og:locale" content="de_DE"');
+  expect(preview).toContain('assets/social/card-de.jpg');
+  await page.goto('/de/#film');
+  await page.waitForURL(/\/\?lang=de#film$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+});
+
+test('unknown addresses show the way back to the project', async ({ page }) => {
+  const response = await page.goto('/no-such-page');
+  expect(response.status()).toBe(404);
+  await expect(page.locator('a.btn')).toHaveAttribute('href', /skydrop-drone-delivery\/$/);
+});
+
 for (const lang of ['en', 'de']) {
   test(`no horizontal overflow (${lang})`, async ({ page }) => {
     await page.goto(`/?lang=${lang}`);

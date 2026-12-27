@@ -1,9 +1,13 @@
 {
   "name": "skydrop-drone-delivery",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "description": "SkyDrop: a DIY drone-delivery case study. Static, bilingual (EN/DE) site plus a reproducible explainer-film pipeline.",
   "type": "module",
+  "author": {
+    "name": "tyr2604",
+    "url": "https://github.com/tyr2604-cyber"
+  },
   "license": "MIT",
   "homepage": "https://tyr2604-cyber.github.io/skydrop-drone-delivery/",
   "repository": {
@@ -18,18 +22,20 @@
     "lint": "eslint .",
     "format": "prettier --write \"site/assets/js/**/*.js\" \"scripts/**/*.mjs\" \"tests/**/*.js\" \"*.{js,json}\"",
     "format:check": "prettier --check \"site/assets/js/**/*.js\" \"scripts/**/*.mjs\" \"tests/**/*.js\" \"*.{js,json}\"",
-    "check:html": "html-validate site/index.html",
+    "check:html": "html-validate \"site/**/*.html\" tools/social/card.html",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "check:share": "node scripts/check-share.mjs",
+    "build:social": "node scripts/build-social.mjs",
     "test:e2e": "playwright test",
-    "test": "npm run lint && npm run format:check && npm run check:html && npm run check:i18n && npm run check:links"
+    "test": "npm run lint && npm run format:check && npm run check:html && npm run check:i18n && npm run check:links && npm run check:share"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
-    "eslint": "^9.39.5",
-    "globals": "^15.15.0",
-    "html-validate": "^8.29.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "html-validate": "^11.30.0",
     "prettier": "^3.10.3"
   }
 }

@@ -22,12 +22,14 @@ export function initScenes({ gsap, ScrollTrigger, statement }) {
   // 1 — hero
   mm.add('(min-width: 0px)', () => {
     const payout = () => Math.min(vh() * 0.17, 170);
+    const copyTop = () => $('.hero-copy')?.offsetTop ?? 120;
     gsap
       .timeline({
         defaults: { duration: 1, ease: 'none' },
         scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=110%', scrub: 0.8, pin: true, anticipatePin: 1 },
       })
-      .to('.hero-copy', { y: -120, opacity: 0, duration: 0.4 }, 0)
+      // leaves upwards, but never slides under the navigation while it is still visible
+      .to('.hero-copy', { y: () => -Math.min(120, copyTop() - 50), opacity: 0, duration: 0.4 }, 0)
       .to('.hero-scroll', { opacity: 0, duration: 0.2 }, 0)
       .fromTo('.hero-word', { opacity: 0, yPercent: 10, scale: 0.94 }, { opacity: 1, yPercent: -8, scale: 1.04 }, 0)
       .to('.cloud-back', { y: 80 }, 0)

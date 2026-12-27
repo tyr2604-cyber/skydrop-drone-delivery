@@ -58,18 +58,36 @@ flowchart TD
 
 - Hero image preloaded with `imagesrcset` + `fetchpriority="high"`; below-the-fold images are `loading="lazy"` and all images are `decoding="async"` with explicit dimensions, so there is no layout shift. The build-log photos switch to eager loading one screen before their horizontally scrolling section arrives.
 - Phones get 1200 px cloud layers via `<picture>`; desktops get 2400 px.
-- WebP everywhere; fonts subset to Latin + Latin Extended and preloaded.
+- WebP everywhere; fonts subset to Basic Latin + Latin-1 plus the few symbols the site uses, the two above the fold preloaded.
 - The film never downloads until it is played (`preload="none"`), and `+faststart` lets it start instantly.
 - Scroll handlers are passive and rAF-throttled; GSAP drives all scroll animation on a single ticker.
 - Modules are `modulepreload`ed to avoid an import waterfall.
+
+## Hero layout
+
+The hero is a two-row grid: the copy is in flow in row 1, and the clouds, the sun and the drone are positioned inside row 2, the sky that is left below the buttons. Whatever the screen height, the language or the line breaks, the copy therefore stays on clear sky and the drone hovers right under the buttons. No JavaScript is needed for this.
+
+## Sharing
+
+The link is meant to be pasted into résumés, profiles and chats, so the preview is part of the product.
+
+| Address | Preview | Where it leads |
+|---|---|---|
+| `…/skydrop-drone-delivery/` | English card | the site in English |
+| `…/skydrop-drone-delivery/de/` | German card | the site in German (crawlers never run the language switch, so German needs its own static tags) |
+| anything else | – | `404.html` with a way back; stray punctuation copied along with the link is forgiven |
+
+- `tools/social/card.html` is the design of the 1200×630 card. `npm run build:social` renders both languages and all app icons from the site's own fonts and artwork.
+- The creator is defined once, in `package.json` → `author`. `npm run check:share` fails when the pages, the structured data (JSON-LD) or the license say something else.
 
 ## Quality gates (`npm test`, CI)
 
 | Gate | Tool |
 |---|---|
-| Lint | ESLint 9 (flat config) |
+| Lint | ESLint 10 (flat config) |
 | Formatting | Prettier |
 | HTML | html-validate (recommended rules, WCAG checks) |
 | Translations | `scripts/check-i18n.mjs` (every HTML key exists in German) |
-| Links & assets | `scripts/check-links.mjs` (src/srcset/poster/CSS `url()`/ES-module graph, in-page anchors) |
-| Behaviour | Playwright on desktop and mobile: language switch, centered film player, lightbox, no horizontal overflow in EN and DE |
+| Links & assets | `scripts/check-links.mjs` (src/srcset/poster/CSS `url()`/ES-module graph, absolute links to this site, in-page anchors) |
+| Sharing & authorship | `scripts/check-share.mjs` (complete previews in EN and DE, image size and weight, one creator everywhere) |
+| Behaviour | Playwright on desktop and mobile: language switch, centered film player, lightbox, the first screen at five common sizes, the German link, the 404 page, no horizontal overflow in EN and DE |

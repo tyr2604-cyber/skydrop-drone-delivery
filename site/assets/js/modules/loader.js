@@ -19,7 +19,7 @@ export function runIntro({ gsap, motion, lenis }) {
     if (!motion) return;
     gsap
       .timeline()
-      .from('.hero-title .line > span', { yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.08 })
+      .from('.hero-title .line > span', { yPercent: 130, duration: 1, ease: 'expo.out', stagger: 0.08 })
       .from(
         '.hero-copy .eyebrow, .hero-lead, .cta',
         { y: 24, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06 },

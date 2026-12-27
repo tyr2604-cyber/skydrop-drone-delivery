@@ -1,5 +1,8 @@
 #!/usr/bin/env node
-/** Zero-dependency static server for local preview and the e2e tests: `npm start` → http://localhost:8080 */
+/**
+ * Zero-dependency static server for local preview and the e2e tests: `npm start` → http://localhost:8080
+ * Mirrors GitHub Pages: directories redirect to a trailing slash and unknown addresses get 404.html.
+ */
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
@@ -13,6 +16,7 @@ const types = {
   '.css': 'text/css',
   '.js': 'text/javascript',
   '.json': 'application/json',
+  '.webmanifest': 'application/manifest+json',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
@@ -28,7 +32,10 @@ createServer(async (req, res) => {
   let file = path.normalize(path.join(root, decodeURIComponent(url.pathname)));
   if (!file.startsWith(root)) return res.writeHead(403).end();
   try {
-    if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');
+    if ((await stat(file)).isDirectory()) {
+      if (!url.pathname.endsWith('/')) return res.writeHead(301, { Location: `${url.pathname}/${url.search}` }).end();
+      file = path.join(file, 'index.html');
+    }
     const { size } = await stat(file);
     const type = types[path.extname(file)] ?? 'application/octet-stream';
     const range = /bytes=(\d*)-(\d*)/.exec(req.headers.range ?? '');
@@ -46,6 +53,7 @@ createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': type, 'Content-Length': size, 'Accept-Ranges': 'bytes' });
     createReadStream(file).pipe(res);
   } catch {
-    res.writeHead(404).end('Not found');
+    res.writeHead(404, { 'Content-Type': types['.html'] });
+    createReadStream(path.join(root, '404.html')).pipe(res);
   }
 }).listen(port, () => console.log(`SkyDrop → http://localhost:${port}`));

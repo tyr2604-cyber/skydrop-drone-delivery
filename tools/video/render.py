@@ -14,6 +14,7 @@ V2 = os.path.join(HERE, "..", "..", "site", "assets", "img", "v2")   # shared br
 VID = os.path.join(HERE, "build")                                    # audio/, scenes/ are written here
 TIMING = json.load(open(os.path.join(HERE, "timing.json")))
 GH_URL = "github.com/tyr2604-cyber/skydrop-drone-delivery"
+CREATOR = "tyr2604"
 
 BG1 = (0.039, 0.063, 0.133); BG2 = (0.075, 0.110, 0.220)
 ORANGE = (1.0, 0.56, 0.20); GOLD = (0.98, 0.72, 0.30)
@@ -773,7 +774,9 @@ def v_lessons(c, t, sc):
 def v_outro(c, t, sc):
     a = appear(t, 0.2)
     text(c, "SkyDrop", PX + 4, PY + 200, 140, TEXT, a, family="Inter Display")
-    text(c, "DIY drone delivery · case study", PX + 10, PY + 260, 38, MUTED, a, False)
+    lead = "DIY drone delivery, created by "
+    text(c, lead, PX + 10, PY + 272, 40, MUTED, a, False)
+    font(c, 40, False); text(c, CREATOR, PX + 10 + c.text_extents(lead)[4], PY + 272, 40, TEXT, a)
     b = beat(sc, 1); aa = appear(t, b)
     font(c, 34, True); uw = c.text_extents(GH_URL)[4]
     cw = min(PW, uw + 150)                      # card always wider than the URL it holds

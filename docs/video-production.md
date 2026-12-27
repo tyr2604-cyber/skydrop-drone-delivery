@@ -29,7 +29,7 @@ python3 render.py still hack 25 test.jpg   # preview any frame
 python3 render.py all         # → build/scenes/*.mp4
 ```
 
-Then concatenate the scenes (`ffmpeg -f concat -i list.txt -c copy`), mux the mixed audio with `-c:v copy`, and add `-movflags +faststart` for instant web playback.
+Then concatenate the scenes (`ffmpeg -f concat -i list.txt -c copy`), mux the mixed audio with `-c:v copy`, and add `-movflags +faststart` for instant web playback. The file is tagged with its creator (`-metadata artist=tyr2604 -metadata title=…`), so the credit survives when the film is shared on its own.
 
 ## Design choices
 

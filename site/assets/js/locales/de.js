@@ -8,8 +8,8 @@
 
 /** Document titles per language. */
 export const titles = {
-  en: "SkyDrop: DIY drone delivery that tripled a restaurant's orders",
-  de: 'SkyDrop: DIY-Drohnenlieferung, die die Bestellungen eines Restaurants verdreifachte',
+  en: 'SkyDrop: DIY drone delivery by tyr2604',
+  de: 'SkyDrop: DIY-Drohnenlieferung von tyr2604',
 };
 
 /** @type {Record<string, string>} */
@@ -22,7 +22,8 @@ export const de = {
   'nav.results': 'Ergebnisse',
   'nav.gallery': 'Galerie',
   'nav.film': 'Film ansehen',
-  'hero.eyebrow': 'Fallstudie · Hardware-Prototyping',
+  'hero.by': 'Fallstudie von',
+  'hero.topic': 'Hardware-Prototyping',
   'hero.t1': 'Geliefert',
   'hero.t2': 'vom Himmel.',
   'hero.lead':
@@ -184,7 +185,7 @@ export const de = {
   'safe.t1': 'Was es war',
   'safe.d1':
     'Ein Teenager-Prototyp, gebaut mit Neugier, begrenzten Werkzeugen und viel Ausprobieren. Er funktionierte und hat mir mehr beigebracht als jedes Lehrbuch.',
-  'safe.t2': 'Was ich heute als Ingenieur tun würde',
+  'safe.t2': 'Was ich heute anders machen würde',
   'safe.l1': 'Nutzlast- und Ausdauertests mit definierter Gewichtsreserve.',
   'safe.l2':
     'Ein Failsafe: Leinenschneider und automatisches Ausklinken, wenn die Leine erschlafft oder hängen bleibt.',
@@ -256,6 +257,7 @@ export const de = {
   'alt.studio': 'DJI Phantom schwebt vor schwarzem Hintergrund',
   'foot.eyebrow': 'SkyDrop · Fallstudie',
   'foot.line': 'Ein Hobby, ein Sommerjob und eine Idee, die abhob.',
+  'foot.by': 'Erdacht, gebaut und geflogen von',
   'foot.repo': 'Quellcode auf GitHub',
   'foot.film': 'Film ansehen',
   'lb.aria': 'Bildbetrachter',

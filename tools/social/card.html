@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+  Link-preview card (Open Graph image), drawn with the site's own fonts and artwork.
+  Rendered to site/assets/social/card-<lang>.jpg by `npm run build:social`.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SkyDrop link preview card</title>
+<style>
+  @font-face { font-family: "Inter Display"; src: url("../../site/assets/fonts/InterDisplay-Black.woff2"); font-weight: 900; }
+  @font-face { font-family: "Inter"; src: url("../../site/assets/fonts/Inter-SemiBold.woff2"); font-weight: 600; }
+  @font-face { font-family: "Inter"; src: url("../../site/assets/fonts/Inter-ExtraBold.woff2"); font-weight: 800; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 100vw; height: 100vh; overflow: hidden; position: relative; color: #fff; font-family: "Inter", sans-serif; background: linear-gradient(180deg, #2159b2 0%, #3577cc 48%, #6caeee 82%); }
+  .cloud { position: absolute; left: 50%; width: 1900px; transform: translateX(-50%); }
+  .back { top: 292px; left: calc(50% + 235px); opacity: .92; }
+  .mid { top: 392px; }
+  .front { top: 452px; }
+  .copy { position: absolute; top: 36px; left: 0; right: 0; text-align: center; }
+  h1 { font: 900 158px/.95 "Inter Display"; letter-spacing: -.045em; filter: drop-shadow(0 10px 24px rgba(10, 40, 100, .28)); }
+  .by { margin-top: 12px; font-weight: 600; font-size: 38px; letter-spacing: -.01em; text-shadow: 0 2px 14px rgba(10, 40, 100, .45); }
+  .by b { font-weight: 800; }
+  .fact { position: absolute; top: 276px; width: 300px; text-align: center; text-shadow: 0 2px 16px rgba(10, 40, 100, .4); }
+  .fact b { display: block; font: 900 104px/1 "Inter Display"; letter-spacing: -.05em; }
+  .fact span { font-weight: 800; font-size: 29px; }
+  .fact.l { left: 62px; }
+  .fact.r { right: 62px; }
+  .drone { position: absolute; left: 50%; top: 262px; width: 390px; transform: translateX(-50%); filter: drop-shadow(0 24px 24px rgba(20, 40, 80, .3)); }
+  .line { position: absolute; left: 50%; top: 486px; width: 3px; height: 54px; margin-left: -1.5px; background: #fff; }
+  .parcel { position: absolute; left: 50%; top: 528px; width: 92px; transform: translateX(-50%) rotate(-2deg); filter: drop-shadow(0 10px 12px rgba(30, 40, 70, .35)); }
+</style>
+</head>
+<body>
+  <img class="cloud back" src="../../site/assets/img/v2/clouds-back.webp" alt="">
+  <img class="cloud mid" src="../../site/assets/img/v2/clouds-mid.webp" alt="">
+  <div class="line"></div>
+  <img class="drone" src="../../site/assets/img/v2/drone-hero.webp" alt="">
+  <img class="cloud front" src="../../site/assets/img/v2/clouds-front.webp" alt="">
+  <svg class="parcel" viewBox="0 0 120 100"><defs><linearGradient id="k" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e2b07a"/><stop offset="1" stop-color="#b9824c"/></linearGradient></defs><path d="M60 2v12" stroke="#fff" stroke-width="2"/><rect x="8" y="14" width="104" height="80" rx="8" fill="url(#k)"/><path d="M8 34h104" stroke="#9c6a3a" stroke-width="2" opacity=".55"/><path d="M28 14l-6 80M48 14l-4 80M72 14l4 80M92 14l6 80M8 58h104M8 70h104" stroke="#fff" stroke-width="2.2" fill="none"/><circle cx="60" cy="14" r="4" fill="#ff7a1a"/></svg>
+  <div class="copy">
+    <h1>SkyDrop</h1>
+    <p class="by"><span id="line"></span> <b>tyr2604</b></p>
+  </div>
+  <div class="fact l"><b id="f1"></b><span id="f1l"></span></div>
+  <div class="fact r"><b id="f2"></b><span id="f2l"></span></div>
+  <script>
+    const text = {
+      en: ['DIY drone delivery, created by', '2.7×', 'revenue', '3.2×', 'delivery orders'],
+      de: ['DIY-Drohnenlieferung, erstellt von', '2,7×', 'Umsatz', '3,2×', 'Lieferbestellungen'],
+    };
+    const lang = new URLSearchParams(location.search).get('lang') === 'de' ? 'de' : 'en';
+    document.documentElement.lang = lang;
+    ['line', 'f1', 'f1l', 'f2', 'f2l'].forEach((id, i) => (document.getElementById(id).textContent = text[lang][i]));
+  </script>
+</body>
+</html>

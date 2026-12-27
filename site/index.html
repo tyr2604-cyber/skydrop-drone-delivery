@@ -3,22 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SkyDrop: DIY drone delivery that tripled a restaurant's orders</title>
-  <meta name="description" content="Case study: a teenage hardware hack. A DJI Phantom, a release hook, a re-soldered BMS and a phone-call-triggered winch turned a small restaurant's delivery into a hit: 2.7× revenue, 3.2× delivery orders.">
+  <title>SkyDrop: DIY drone delivery by tyr2604</title>
+  <meta name="description" content="Case study by tyr2604: a teenage hardware project. A DJI Phantom, a release hook, a re-soldered BMS and a phone-call-triggered winch brought a small restaurant 2.7× revenue and 3.2× delivery orders.">
+  <meta name="author" content="tyr2604">
   <meta name="theme-color" content="#2a63b8">
   <link rel="canonical" href="https://tyr2604-cyber.github.io/skydrop-drone-delivery/">
+
+  <!-- Link preview for LinkedIn, Xing, WhatsApp, Telegram, Slack … The German one lives in de/index.html. -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SkyDrop">
   <meta property="og:url" content="https://tyr2604-cyber.github.io/skydrop-drone-delivery/">
-  <meta property="og:title" content="SkyDrop: DIY drone delivery">
-  <meta property="og:description" content="A hobby drone, a gutted push-button phone and grandma's thread: 2.7× revenue for a small restaurant.">
-  <meta property="og:image" content="https://tyr2604-cyber.github.io/skydrop-drone-delivery/assets/video/poster.jpg">
+  <meta property="og:title" content="SkyDrop: DIY drone delivery by tyr2604">
+  <meta property="og:description" content="As a teenager I turned a DJI Phantom, an old push-button phone and my grandmother's thread into a real delivery service: 2.7× revenue, 3.2× delivery orders.">
+  <meta property="og:image" content="https://tyr2604-cyber.github.io/skydrop-drone-delivery/assets/social/card-en.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SkyDrop, created by tyr2604: a white DJI Phantom above the clouds lowers a parcel on a line.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="icon" href="assets/icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://github.com/tyr2604-cyber#person",
+        "name": "tyr2604",
+        "url": "https://github.com/tyr2604-cyber"
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://tyr2604-cyber.github.io/skydrop-drone-delivery/#project",
+        "name": "SkyDrop",
+        "headline": "SkyDrop: DIY drone delivery",
+        "url": "https://tyr2604-cyber.github.io/skydrop-drone-delivery/",
+        "description": "Case study of a teenage hardware project: a DJI Phantom, a release hook, a re-soldered BMS and a winch triggered by a phone call.",
+        "genre": "Case study",
+        "inLanguage": [
+          "en",
+          "de"
+        ],
+        "image": "https://tyr2604-cyber.github.io/skydrop-drone-delivery/assets/social/card-en.jpg",
+        "creator": {
+          "@id": "https://github.com/tyr2604-cyber#person"
+        },
+        "copyrightHolder": {
+          "@id": "https://github.com/tyr2604-cyber#person"
+        },
+        "copyrightYear": 2026,
+        "license": "https://github.com/tyr2604-cyber/skydrop-drone-delivery/blob/main/LICENSE"
+      },
+      {
+        "@type": "VideoObject",
+        "name": "SkyDrop: the film",
+        "description": "The whole project in three minutes, in English with subtitles.",
+        "thumbnailUrl": "https://tyr2604-cyber.github.io/skydrop-drone-delivery/assets/video/poster.jpg",
+        "contentUrl": "https://tyr2604-cyber.github.io/skydrop-drone-delivery/assets/video/skydrop-explainer.mp4",
+        "uploadDate": "2026-12-27T00:00:00+01:00",
+        "duration": "PT3M23S",
+        "inLanguage": "en",
+        "creator": {
+          "@id": "https://github.com/tyr2604-cyber#person"
+        },
+        "isPartOf": {
+          "@id": "https://tyr2604-cyber.github.io/skydrop-drone-delivery/#project"
+        }
+      }
+    ]
+  }
+  </script>
+
   <link rel="preload" href="assets/fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/webp" href="assets/img/v2/drone-hero.webp" imagesrcset="assets/img/v2/drone-hero-700.webp 700w, assets/img/v2/drone-hero.webp 1400w" imagesizes="(max-width: 700px) 86vw, 560px" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/img/v2/drone-hero.webp" imagesrcset="assets/img/v2/drone-hero-700.webp 700w, assets/img/v2/drone-hero-1000.webp 1000w, assets/img/v2/drone-hero.webp 1400w" imagesizes="(max-width: 860px) 70vw, (max-width: 1530px) 30vw, 460px" fetchpriority="high">
   <link rel="modulepreload" href="assets/js/main.js">
   <link rel="modulepreload" href="assets/js/locales/de.js">
   <link rel="modulepreload" href="assets/js/modules/i18n.js">
@@ -71,12 +136,12 @@
 <section class="hero" id="top" aria-labelledby="heroTitle">
   <div class="hero-sky" aria-hidden="true"></div>
   <div class="hero-sun" aria-hidden="true"></div>
-  <picture><source media="(max-width: 860px)" srcset="assets/img/v2/clouds-back-1200.webp" type="image/webp"><img class="cloud cloud-back" src="assets/img/v2/clouds-back.webp" alt="" aria-hidden="true" width="2400" height="700" decoding="async"></picture>
+  <picture><source media="(max-width: 860px)" srcset="assets/img/v2/clouds-back-1200.webp" type="image/webp"><img class="cloud cloud-back" src="assets/img/v2/clouds-back.webp" alt="" width="2400" height="700" decoding="async"></picture>
   <div class="hero-word" aria-hidden="true">SKYDROP</div>
-  <picture><source media="(max-width: 860px)" srcset="assets/img/v2/clouds-mid-1200.webp" type="image/webp"><img class="cloud cloud-mid" src="assets/img/v2/clouds-mid.webp" alt="" aria-hidden="true" width="2400" height="640" decoding="async"></picture>
+  <picture><source media="(max-width: 860px)" srcset="assets/img/v2/clouds-mid-1200.webp" type="image/webp"><img class="cloud cloud-mid" src="assets/img/v2/clouds-mid.webp" alt="" width="2400" height="640" decoding="async"></picture>
 
   <div class="hero-copy">
-    <p class="eyebrow light" data-i18n="hero.eyebrow">Case study · Hardware prototyping</p>
+    <p class="eyebrow light"><span><span data-i18n="hero.by">Case study by</span> <a class="handle" href="https://github.com/tyr2604-cyber" target="_blank" rel="author noopener">tyr2604</a></span><span class="eyebrow-more" data-i18n="hero.topic">Hardware prototyping</span></p>
     <h1 id="heroTitle" class="hero-title"><span class="line"><span data-i18n="hero.t1">Delivered</span></span> <span class="line"><span data-i18n="hero.t2">from the sky.</span></span></h1>
     <p class="hero-lead" data-i18n-html="hero.lead">As a teenager I turned a DJI Phantom, a gutted push-button phone and a spool of my grandmother's thread into a <strong>real drone delivery service</strong>. One season later the restaurant's revenue was <strong>2.7×</strong>.</p>
     <div class="cta">
@@ -87,7 +152,7 @@
 
   <div class="drone-rig" id="droneRig" aria-hidden="true">
     <div class="rig-in">
-    <img decoding="async" class="drone-img" src="assets/img/v2/drone-hero.webp" srcset="assets/img/v2/drone-hero-700.webp 700w, assets/img/v2/drone-hero.webp 1400w" sizes="(max-width: 700px) 86vw, 560px" alt="" width="1400" height="935" fetchpriority="high">
+    <img decoding="async" class="drone-img" src="assets/img/v2/drone-hero.webp" srcset="assets/img/v2/drone-hero-700.webp 700w, assets/img/v2/drone-hero-1000.webp 1000w, assets/img/v2/drone-hero.webp 1400w" sizes="(max-width: 860px) 70vw, (max-width: 1530px) 30vw, 460px" alt="" width="1400" height="935" fetchpriority="high">
     <div class="tether" id="tether"></div>
     <div class="parcel" id="parcel">
       <svg viewBox="0 0 120 100" aria-hidden="true">
@@ -102,7 +167,7 @@
     </div>
   </div>
 
-  <picture><source media="(max-width: 860px)" srcset="assets/img/v2/clouds-front-1200.webp" type="image/webp"><img class="cloud cloud-front" src="assets/img/v2/clouds-front.webp" alt="" aria-hidden="true" width="2400" height="760" decoding="async"></picture>
+  <picture><source media="(max-width: 860px)" srcset="assets/img/v2/clouds-front-1200.webp" type="image/webp"><img class="cloud cloud-front" src="assets/img/v2/clouds-front.webp" alt="" width="2400" height="760" decoding="async"></picture>
   <div class="hero-scroll" aria-hidden="true"><span data-i18n="hero.scroll">Scroll</span><i></i></div>
 </section>
 
@@ -122,7 +187,7 @@
   <div class="num-stage">
     <div class="num-bgword" aria-hidden="true">SKYDROP</div>
     <div class="num-glow" aria-hidden="true"></div>
-    <img decoding="async" class="num-drone" src="assets/img/v2/drone-hero-700.webp" alt="" aria-hidden="true" width="700" height="467" loading="lazy">
+    <img decoding="async" class="num-drone" src="assets/img/v2/drone-hero-700.webp" alt="" width="700" height="467" loading="lazy">
     <div class="num-slides">
       <article class="num-slide is-active" data-step="0">
         <div class="num-big" style="--c:var(--orange)">2.7<span>×</span></div>
@@ -362,7 +427,7 @@
     <div class="panel" id="p-safe" role="tabpanel" aria-labelledby="t-safe" hidden>
       <div class="safety">
         <article class="card"><h3 data-i18n="safe.t1">What it was</h3><p data-i18n="safe.d1">A teenage prototype, built with curiosity, limited tools and a lot of trial and error. It worked, and it taught me more than any textbook.</p></article>
-        <article class="card"><h3 data-i18n="safe.t2">What I'd do as an engineer today</h3>
+        <article class="card"><h3 data-i18n="safe.t2">What I'd do differently today</h3>
           <ul>
             <li data-i18n="safe.l1">Payload and endurance tests with a defined weight margin.</li>
             <li data-i18n="safe.l2">A failsafe: a line cutter and auto-release if the line goes slack or snags.</li>
@@ -457,6 +522,7 @@
     <div>
       <p class="eyebrow" data-i18n="foot.eyebrow">SkyDrop · case study</p>
       <p class="foot-line" data-i18n="foot.line">A hobby, a summer job and an idea that took off.</p>
+      <p class="foot-by"><span data-i18n="foot.by">Conceived, built and flown by</span> <a class="handle" href="https://github.com/tyr2604-cyber" target="_blank" rel="author noopener">tyr2604</a></p>
     </div>
     <div class="foot-links">
       <a href="https://github.com/tyr2604-cyber/skydrop-drone-delivery" target="_blank" rel="noopener" data-i18n="foot.repo">Source on GitHub</a>

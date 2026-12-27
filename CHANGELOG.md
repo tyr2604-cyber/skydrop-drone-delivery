@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [2.2.0] - 2026-12-27
+### Added
+- Creator credit for **tyr2604** in the hero, the footer, the film's ending and its file tags, the page metadata, the structured data, the license and `package.json`.
+- Link previews made for sharing: dedicated 1200×630 cards in English and German, complete Open Graph data, app icons and a web manifest.
+- `/de/`: a short German link with its own German preview.
+- A branded 404 page that leads back to the project, also when punctuation was copied along with the link.
+- `npm run check:share` (previews and authorship) and `npm run build:social` (renders cards and icons); end-to-end tests for the first screen at five sizes, the credit, the German link and the 404 page.
+### Fixed
+- First screen on laptops and small phones: the headline and intro text no longer sit on white clouds, and the drone is visible at every screen height.
+- The descender of the "y" in "from the sky." is no longer cut off, and the title shadow has no hard edges.
+- Clearer heading in the safety retrospective: "What I'd do differently today".
+### Changed
+- Development tools and GitHub Actions updated to their current major versions; Dependabot groups its updates into one pull request per ecosystem.
+
 ## [2.1.0] - 2026-12-26
 ### Added
 - Centered film player: every "Watch the film" button opens the film in a native `<dialog>`, centered on laptops and phones, and it plays right away.

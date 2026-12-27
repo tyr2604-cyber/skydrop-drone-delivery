@@ -8,9 +8,11 @@
 
 *A teenage hardware hack (DJI Phantom, a re-soldered BMS and a phone-call-triggered winch) that turned a tiny restaurant's unused delivery service into a hit.*
 
+**Created by [tyr2604](https://github.com/tyr2604-cyber)**
+
 [![Live site](https://img.shields.io/badge/live%20site-open-ff8f33?style=for-the-badge)](https://tyr2604-cyber.github.io/skydrop-drone-delivery/)
 [![Film](https://img.shields.io/badge/film-3%3A23-54c2f7?style=for-the-badge)](https://tyr2604-cyber.github.io/skydrop-drone-delivery/#film)
-[![Languages](https://img.shields.io/badge/languages-EN%20%7C%20DE-5adb8f?style=for-the-badge)](https://tyr2604-cyber.github.io/skydrop-drone-delivery/?lang=de)
+[![Languages](https://img.shields.io/badge/languages-EN%20%7C%20DE-5adb8f?style=for-the-badge)](https://tyr2604-cyber.github.io/skydrop-drone-delivery/de/)
 
 [![CI](https://github.com/tyr2604-cyber/skydrop-drone-delivery/actions/workflows/ci.yml/badge.svg)](https://github.com/tyr2604-cyber/skydrop-drone-delivery/actions/workflows/ci.yml)
 [![Deploy](https://github.com/tyr2604-cyber/skydrop-drone-delivery/actions/workflows/pages.yml/badge.svg)](https://github.com/tyr2604-cyber/skydrop-drone-delivery/actions/workflows/pages.yml)
@@ -44,6 +46,7 @@
 - [Repository structure](#repository-structure)
 - [How the film was made](#how-the-film-was-made)
 - [Run the site locally](#run-the-site-locally)
+- [Author](#author)
 
 ---
 
@@ -150,7 +153,7 @@ sequenceDiagram
 
 ### Safety: a mature look back
 
-This was a teenage prototype. As an engineer today I would add payload and endurance tests with a defined weight margin, a failsafe line cutter and auto-release, geofencing, pre-flight checklists and flight logs. Above all, I would operate strictly within drone regulations (in the EU: EASA categories, operator registration and the required authorisations).
+This was a teenage prototype. Today I would add payload and endurance tests with a defined weight margin, a failsafe line cutter and auto-release, geofencing, pre-flight checklists and flight logs. Above all, I would operate strictly within drone regulations (in the EU: EASA categories, operator registration and the required authorisations).
 
 ---
 
@@ -191,6 +194,8 @@ This was a teenage prototype. As an engineer today I would add payload and endur
 skydrop-drone-delivery/
 ├── site/                     # GitHub Pages site (static, no build step)
 │   ├── index.html            # single-page case study, English by default
+│   ├── de/index.html         # short German link with its own German preview
+│   ├── 404.html              # way back for mistyped links
 │   └── assets/
 │       ├── css/style.css     # design system: tokens, sections, responsive, reduced-motion
 │       ├── js/main.js        # ES-module entry: wires the features together
@@ -199,6 +204,7 @@ skydrop-drone-delivery/
 │       ├── vendor/           # GSAP + ScrollTrigger + Lenis (self-hosted)
 │       ├── fonts/            # self-hosted Inter (OFL), no third-party requests
 │       ├── img/v2/           # drone & kit cutouts, cloud layers, WebP photos
+│       ├── social/, icons/   # link-preview cards (EN/DE) and app icons, generated
 │       └── video/            # explainer film (MP4), poster, subtitles (.srt/.vtt)
 ├── tools/video/              # reproducible film pipeline
 │   ├── script.json           # narration, scene by scene
@@ -206,7 +212,8 @@ skydrop-drone-delivery/
 │   ├── timing.json           # generated timings (single source of truth)
 │   ├── render.py             # cairo renderer: Jarvis avatar + animated scenes → ffmpeg
 │   └── assets/               # photos used in the film
-├── scripts/                  # check-i18n, check-links, zero-dependency dev server
+├── tools/social/card.html    # design of the link-preview card
+├── scripts/                  # checks (i18n, links, share), build-social, zero-dependency dev server
 ├── tests/                    # Playwright end-to-end tests (desktop + mobile)
 ├── docs/
 │   ├── architecture.md       # modules, performance, quality gates
@@ -245,12 +252,16 @@ No install is needed to view it. To run the quality gates:
 
 ```bash
 npm ci
-npm test                       # ESLint · Prettier · html-validate · i18n · links
+npm test                       # ESLint · Prettier · html-validate · i18n · links · link previews
 npx playwright install chromium && npm run test:e2e   # desktop + mobile browser tests
 ```
 
 The architecture, the performance measures and every quality gate are described in [`docs/architecture.md`](docs/architecture.md).
 
+## Author
+
+SkyDrop was conceived, built and flown by **[tyr2604](https://github.com/tyr2604-cyber)**.
+
 ## License
 
-Code: [MIT](LICENSE). Fonts: Inter, [SIL OFL 1.1](site/assets/fonts/LICENSE.txt). Photos of commercial products are used for illustration only; trademarks (e.g. DJI, Phantom) belong to their owners.
+Code: [MIT](LICENSE), © 2026 tyr2604. Fonts: Inter, [SIL OFL 1.1](site/assets/fonts/LICENSE.txt). Photos of commercial products are used for illustration only; trademarks (e.g. DJI, Phantom) belong to their owners.

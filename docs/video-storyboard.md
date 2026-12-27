@@ -141,7 +141,7 @@
 
 ### 11 · outro  `03:11.658 → 03:22.927` (11.27 s)
 
-**On screen:** “SkyDrop” title, the GitHub URL inside a card sized to the text, chips *Build log · Diagrams · Photos · EN|DE*, “Thanks for watching!”; Jarvis waves goodbye beside, never over, the content.
+**On screen:** “SkyDrop” title with “DIY drone delivery, created by **tyr2604**”, the GitHub URL inside a card sized to the text, chips *Build log · Diagrams · Photos · EN|DE*, “Thanks for watching!”; Jarvis waves goodbye beside, never over, the content.
 
 | In | Out | Subtitle cue |
 |---|---|---|

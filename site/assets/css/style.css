@@ -126,23 +126,40 @@ section { position: relative; }
 /* =====================================================================
    1. HERO
    ===================================================================== */
-.hero { height: 100svh; min-height: 640px; overflow: hidden; color: #fff; isolation: isolate; padding: 0; }
-.hero-sky { position: absolute; inset: 0; z-index: -3; background: linear-gradient(180deg, var(--sky-top) 0%, #3577cc 38%, var(--sky-mid) 64%, #f5c9a6 86%, var(--sky-low) 100%); }
-.hero-sun { position: absolute; z-index: -2; width: 70vmax; height: 70vmax; left: 50%; top: 78%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(255, 236, 205, .9), rgba(255, 210, 160, .35) 45%, transparent 70%); pointer-events: none; }
-.cloud { position: absolute; left: 50%; width: max(2400px, 170vw); height: auto; max-width: none; transform: translateX(-50%); pointer-events: none; user-select: none; will-change: transform; }
-.cloud-back { z-index: -1; bottom: 0%; opacity: .9; }
-.cloud-mid { z-index: 1; bottom: -2%; opacity: .95; }
-.cloud-front { z-index: 4; bottom: -34%; }
+/* Two rows: the copy (in flow) and the sky below it. Clouds, sun and drone are positioned inside row 2, so on every
+   screen height and in both languages the copy stays on clear sky and the drone hovers right under the buttons. */
+.hero {
+  --copy-top: clamp(96px, 13vh, 150px);
+  --rig-w: clamp(240px, 30vw, 460px);
+  --rig-y: max(24px + var(--rig-w) * .334, 50%); /* drone centre; .334 = half its aspect ratio */
+  --cloud-w: max(2400px, 170vw);
+  display: grid; grid-template: auto minmax(0, 1fr) / 100%;
+  height: 100svh; min-height: 640px; overflow: hidden; color: #fff; isolation: isolate; padding: 0;
+  background: linear-gradient(180deg, var(--sky-top) 0%, #3577cc 38%, var(--sky-mid) 72%);
+}
+.hero > picture { display: contents; }
+.hero-sky { position: absolute; grid-area: 2 / 1; inset: 0; z-index: -3; background: linear-gradient(180deg, transparent, #f5c9a6 60%, var(--sky-low)); }
+.hero-sun { position: absolute; grid-area: 2 / 1; z-index: -2; width: 70vmax; height: 70vmax; left: 50%; top: max(50%, 17.5vmax); transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(255, 236, 205, .9), rgba(255, 210, 160, .35) 45%, transparent 70%); pointer-events: none; }
+.cloud { position: absolute; grid-area: 2 / 1; left: 50%; width: var(--cloud-w); height: auto; max-width: none; transform: translateX(-50%); pointer-events: none; user-select: none; will-change: transform; }
+.cloud-back { z-index: -1; top: max(var(--cloud-w) * -.12, 100% - var(--cloud-w) * .29); opacity: .9; }
+.cloud-mid { z-index: 1; top: max(var(--cloud-w) * -.05, 100% - var(--cloud-w) * .265); opacity: .95; }
+.cloud-front { z-index: 4; top: calc(min(var(--rig-y) + var(--rig-w) * .07, 100% - 60px) - var(--cloud-w) * .08); } /* covers the landing gear */
 .hero-word { position: absolute; z-index: 0; left: 50%; top: 36%; opacity: .35; transform: translate(-50%, -50%); font: 900 clamp(110px, 25vw, 420px)/.8 var(--display); letter-spacing: -.06em; white-space: nowrap; color: transparent; background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .08)); -webkit-background-clip: text; background-clip: text; pointer-events: none; user-select: none; }
-.hero-copy { position: absolute; z-index: 5; top: clamp(96px, 13vh, 150px); left: 50%; transform: translateX(-50%); width: min(980px, 100% - 40px); text-align: center; }
+.hero-copy { position: relative; grid-area: 1 / 1; z-index: 5; justify-self: center; margin-top: var(--copy-top); width: min(980px, 100% - 40px); text-align: center; }
 .hero-copy .eyebrow::before { display: none; }
-.hero-title { margin: 0; font: 900 clamp(46px, 7.4vw, 118px)/.9 var(--display); letter-spacing: -.05em; text-shadow: 0 10px 50px rgba(10, 40, 100, .25); }
-.hero-title .line { display: block; overflow: hidden; padding-bottom: .06em; }
+.hero-copy .eyebrow { gap: 0; }
+.eyebrow .handle { font-size: 1.15em; }
+.eyebrow-more::before { content: "·"; margin: 0 .6em; }
+.handle { color: inherit; text-transform: none; letter-spacing: .02em; font-weight: 800; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+.handle:hover { color: var(--orange); }
+.hero-title { margin: 0; font: 900 clamp(46px, 7.4vw, 118px)/.9 var(--display); letter-spacing: -.05em; filter: drop-shadow(0 8px 22px rgba(10, 40, 100, .25)); }
+.hero-title .line { display: block; overflow: hidden; padding-bottom: .2em; margin-bottom: -.14em; } /* mask keeps room for descenders */
 .hero-title .line > span { display: inline-block; }
 .hero-lead { margin: 22px auto 30px; max-width: 640px; font-size: clamp(16px, 1.45vw, 19px); color: #fff; text-shadow: 0 1px 2px rgba(10, 30, 70, .5), 0 4px 24px rgba(10, 40, 100, .55); }
 .hero-lead strong { color: #fff; }
+.hero-lead strong:last-child { white-space: nowrap; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-.drone-rig { position: absolute; z-index: 3; left: 50%; top: 77%; width: clamp(240px, 30vw, 460px); transform: translate(-50%, -50%); will-change: transform; }
+.drone-rig { position: absolute; grid-area: 2 / 1; z-index: 3; left: 50%; top: var(--rig-y); width: var(--rig-w); transform: translate(-50%, -50%); will-change: transform; }
 .rig-in { position: relative; }
 .drone-img { width: 100%; height: auto; filter: drop-shadow(0 40px 40px rgba(20, 40, 80, .35)); animation: hover 5s ease-in-out infinite; }
 .tether { position: absolute; left: 50%; top: 86%; width: 2px; height: 70px; margin-left: -1px; background: linear-gradient(#fff, rgba(255, 255, 255, .85)); transform-origin: top; animation: hover 5s ease-in-out infinite; }
@@ -150,7 +167,7 @@ section { position: relative; }
 .parcel svg { width: 100%; height: auto; filter: drop-shadow(0 16px 18px rgba(30, 40, 70, .35)); }
 @keyframes hover { 50% { translate: 0 -10px; } }
 @keyframes sway { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
-.hero-scroll { position: absolute; z-index: 6; bottom: 26px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--text-d); opacity: .7; }
+.hero-scroll { position: absolute; z-index: 6; bottom: 26px; left: clamp(20px, 2.8vw, 40px); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--text-d); opacity: .7; }
 .hero-scroll i { width: 2px; height: 44px; background: linear-gradient(var(--text-d), transparent); animation: drip 2s var(--ease) infinite; transform-origin: top; }
 @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
@@ -434,6 +451,8 @@ html.film-open { overflow: hidden; }
 .foot { padding: 90px 0 0; overflow: hidden; }
 .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 30px; padding-bottom: 50px; border-bottom: 1px solid var(--line-l); }
 .foot-line { margin: 0; font: 800 clamp(24px, 3vw, 40px)/1.1 var(--display); letter-spacing: -.03em; max-width: 560px; }
+.foot-by { margin: 16px 0 0; color: var(--muted-l); font-weight: 600; }
+.foot-by .handle { color: #fff; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .foot-links a { color: var(--muted-l); text-decoration: none; font-weight: 600; }
 .foot-links a:hover { color: #fff; }
@@ -451,9 +470,8 @@ main, footer { transition: opacity .18s; }
    RESPONSIVE
    ===================================================================== */
 @media (min-width: 861px) and (max-height: 860px) {
-  .hero-copy { top: 84px; }
+  .hero { --copy-top: 84px; --rig-w: clamp(220px, 26vw, 380px); }
   .hero-title { font-size: clamp(44px, 6.4vw, 100px); }
-  .drone-rig { top: 86%; width: clamp(220px, 26vw, 380px); }
 }
 @media (max-width: 1100px) {
   .nav ul { display: none; }
@@ -487,15 +505,18 @@ main, footer { transition: opacity .18s; }
   .word-art { display: none; }
   .res-grid, .take-grid, .safety { grid-template-columns: 1fr; }
   .hot em { display: none; }
-  .hero-copy { top: 92px; }
-  .drone-rig { top: 76%; width: 70vw; }
+  .hero { --copy-top: 92px; --rig-w: 70vw; }
 }
 @media (max-width: 520px) {
   body { font-size: 16px; }
   .hero-lead { font-size: 15.5px; }
+  .eyebrow-more { display: none; }
   .btn { padding: 14px 20px; font-size: 15px; }
   .res-bars { gap: 16px; }
   .rb.hi b { font-size: 30px; }
+}
+@media (max-width: 860px) and (max-height: 740px) {
+  .hero-scroll { display: none; } /* no room next to the drone */
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
