@@ -86,8 +86,8 @@ section { position: relative; }
 /* ---------- loader ---------- */
 .loader { display: none; }
 .js .loader { display: flex; position: fixed; inset: 0; z-index: 300; background: var(--ink); color: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
-.loader-word { display: flex; overflow: hidden; font: 900 clamp(48px, 9vw, 120px)/1 var(--display); letter-spacing: -.05em; }
-.loader-word span { display: inline-block; transform: translateY(110%); }
+.loader-word { display: flex; overflow: hidden; padding: 0 .08em .2em .03em; margin-bottom: -.2em; font: 900 clamp(48px, 9vw, 120px)/1 var(--display); letter-spacing: -.05em; } /* padding: the mask must not cut "y" and "p" */
+.loader-word span { display: inline-block; transform: translateY(125%); }
 .loader-count { font: 600 14px var(--font); letter-spacing: .2em; color: var(--muted-l); }
 .loader.done { pointer-events: none; }
 /* Failsafe: if the app module never starts (blocked, offline, ancient browser), nothing stays hidden. */
@@ -176,7 +176,7 @@ section { position: relative; }
    ===================================================================== */
 .intro { padding-top: 0; overflow: hidden; }
 .mask-wrap { height: 100svh; display: grid; place-items: center; position: relative; }
-.mask-word { font: 900 clamp(56px, 19vw, 340px)/.8 var(--display); letter-spacing: -.07em; color: transparent; background: url("../img/v2/kit-sky.webp") 50% 40% / cover no-repeat, var(--text-d); -webkit-background-clip: text; background-clip: text; white-space: nowrap; will-change: transform; }
+.mask-word { padding: .04em .08em .04em .01em; font: 900 clamp(56px, 19vw, 340px)/.8 var(--display); letter-spacing: -.07em; color: transparent; background: url("../img/v2/kit-sky.webp") 50% 40% / cover no-repeat, var(--text-d); -webkit-background-clip: text; background-clip: text; white-space: nowrap; will-change: transform; }
 .chevrons { display: flex; justify-content: center; gap: 0; margin-bottom: 48px; }
 .chevrons i { width: clamp(46px, 7vw, 92px); height: clamp(56px, 8.5vw, 112px); background: var(--text-d); clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%, 45% 50%); margin-left: -6px; opacity: .15; transition: opacity .5s; }
 .chevrons i.on { opacity: 1; }
