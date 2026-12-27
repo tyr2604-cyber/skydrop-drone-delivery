@@ -882,7 +882,9 @@ class Renderer:
         # scene fade-in for panel
         c.push_group()
         VIS[sc["visual"]](c, t, sc)
-        c.pop_group_to_source(); c.paint_with_alpha(ease(t / 0.35) * (1 - ease((t - sc["dur"] + 0.25) / 0.25)))
+        c.pop_group_to_source()
+        last = idx == len(TIMING) - 1            # the film ends on the credit and the link instead of fading them out
+        c.paint_with_alpha(ease(t / 0.35) * (1 if last else 1 - ease((t - sc["dur"] + 0.25) / 0.25)))
         # Jarvis
         blink_cycle = (t + idx * 1.3) % 3.7
         blink = max(0, 1 - abs(blink_cycle - 0.1) / 0.1) if blink_cycle < 0.2 else 0
