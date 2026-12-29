@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License
 """SkyDrop explainer video renderer.
 Draws every frame with cairo (Jarvis robot presenter + animated scene panels),
 pipes raw frames to ffmpeg one scene at a time.

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [2.2.1] - 2026-12-29
+
+### Added
+
+- Authorship of **tyr2604** recorded in `CITATION.cff`, `AUTHORS.md`, source file headers, image metadata and the subtitle file.
+
 ## [2.2.0] - 2026-12-27
 
 ### Added

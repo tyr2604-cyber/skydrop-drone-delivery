@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * First-visit intro: a short letter reveal and counter, then the hero animates in.
  * Shown once per browser session and skipped entirely with reduced motion.

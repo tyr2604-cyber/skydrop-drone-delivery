@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * Lenis smooth scrolling, driven by the GSAP ticker so ScrollTrigger stays in perfect sync.
  * @module smooth-scroll

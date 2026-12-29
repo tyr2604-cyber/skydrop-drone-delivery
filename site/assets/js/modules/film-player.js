@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * Every "Watch the film" button opens the film in a centered player (native <dialog>):
  * centered on laptops and phones, plays immediately, closes with Esc, the ✕ button or a click

@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 import js from '@eslint/js';
 import globals from 'globals';
 

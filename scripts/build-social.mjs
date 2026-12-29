@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * Renders the link-preview cards and the app icons with headless Chromium:
  *   npm run build:social   (needs `npx playwright install chromium` once, or CHROME_PATH)

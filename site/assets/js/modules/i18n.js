@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * Two-language switch (EN default, DE optional).
  *

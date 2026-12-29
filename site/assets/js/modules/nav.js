@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * Sticky navigation: solid after the hero, adapts to light/dark sections, hides on scroll down,
  * mobile menu, active-section highlight and the reading-progress bar.

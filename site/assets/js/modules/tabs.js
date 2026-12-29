@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * Accessible tabs (WAI-ARIA Authoring Practices: automatic activation, arrow/Home/End keys).
  * @module tabs

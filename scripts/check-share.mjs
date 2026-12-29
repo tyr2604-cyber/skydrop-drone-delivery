@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * A broken link preview or a missing credit is invisible until someone pastes the link, so CI checks both:
  *  - every shareable page has complete Open Graph data and an image that fits all networks,

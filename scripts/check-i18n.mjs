@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * Fails when the HTML uses a data-i18n* key that has no German translation,
  * or when the dictionary contains keys the page no longer uses.

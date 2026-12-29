@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * Zero-dependency static server for local preview and the e2e tests: `npm start` → http://localhost:8080
  * Mirrors GitHub Pages: directories redirect to a trailing slash and unknown addresses get 404.html.

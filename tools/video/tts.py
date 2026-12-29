@@ -1,3 +1,4 @@
+# SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License
 """Generate the narration (Kokoro TTS, voice am_michael) per scene + exact subtitle timings."""
 import os
 import json, numpy as np, soundfile as sf

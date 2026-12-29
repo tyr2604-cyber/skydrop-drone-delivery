@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * Scroll-driven scenes (GSAP ScrollTrigger). Only loaded when motion is allowed.
  *  1. Hero: the drone rises out of the clouds and pays out the parcel on its line.

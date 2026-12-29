@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * The phone-call schematic: steps on the left light up their part of the diagram.
  * Driven by scroll (when ScrollTrigger is present) and by click/keyboard on every step.

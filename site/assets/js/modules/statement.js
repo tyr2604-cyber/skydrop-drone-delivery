@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * The intro statement lights up word by word as it scrolls through the viewport.
  * Re-split after every language change.

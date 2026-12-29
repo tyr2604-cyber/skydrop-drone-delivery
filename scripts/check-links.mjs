@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * Verifies that every local asset referenced by the pages (src, href, srcset, poster, manifest icons, CSS url(),
  * JS module imports) exists, that absolute links to our own site resolve to a file in this repository,

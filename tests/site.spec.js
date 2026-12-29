@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 import { test, expect } from '@playwright/test';
 
 // Skip the one-time intro so every test starts on an interactive page.

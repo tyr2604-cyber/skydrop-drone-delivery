@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;

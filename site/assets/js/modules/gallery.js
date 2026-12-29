@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * Photo rail (drag to scroll with a mouse, native swipe on touch) and a focus-trapped lightbox.
  * @module gallery

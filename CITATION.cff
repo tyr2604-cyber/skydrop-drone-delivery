@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you refer to this project, please credit its creator."
+title: "SkyDrop: DIY drone delivery"
+type: software
+authors:
+  - name: tyr2604
+    website: "https://github.com/tyr2604-cyber"
+repository-code: "https://github.com/tyr2604-cyber/skydrop-drone-delivery"
+url: "https://tyr2604-cyber.github.io/skydrop-drone-delivery/"
+license: MIT
+version: 2.2.1
+date-released: "2026-12-29"

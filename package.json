@@ -1,6 +1,6 @@
 {
   "name": "skydrop-drone-delivery",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "private": true,
   "description": "SkyDrop: a DIY drone-delivery case study. Static, bilingual (EN/DE) site plus a reproducible explainer-film pipeline.",
   "type": "module",

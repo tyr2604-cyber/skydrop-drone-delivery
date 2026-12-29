@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * Fade-up reveals and the animated result bars, triggered once when they enter the viewport.
  * @module reveal

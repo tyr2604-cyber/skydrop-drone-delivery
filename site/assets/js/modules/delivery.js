@@ -1,3 +1,4 @@
+/* SkyDrop · created by tyr2604 · https://github.com/tyr2604-cyber · MIT License */
 /**
  * "Pack · Fly · Call · Release": a floating illustration follows the cursor on hover devices;
  * on touch screens the word in the middle of the viewport is highlighted instead.
